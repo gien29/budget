@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-jyQdbzAitTQ8ejFL8nUnc+OzVX2HjggHyCz28tQVBIk=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-rbNMkzwYwcerKW7ndeTGAveZQIg/S0hU/2rv/GcUz2I='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-R5gOJg0kc/eQKwKU4nlJ545GVkBhdid3MYeCCmompQQ=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-GNSVKD5GjaUsuNXkFy0SQ/9hjXbn69FsGZVT6sRTJX8='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -425,8 +425,8 @@ const Calc = (() => {
 
   function net(years, cfg, y, mm) {
     const m = get(years, y, mm);
-    const filled = live(cfg.bank).some(([id]) => has(m.bank?.[id]?.v));
-    const cash = live(m.bank).reduce((s, [, b]) => s + n(b.v), 0);
+    const filled = live(cfg.bank).filter(([, c]) => !c.h).some(([id]) => has(m.bank?.[id]?.v));
+    const cash = live(m.bank).filter(([id]) => !cfg.bank?.[id]?.h).reduce((s, [, b]) => s + n(b.v), 0);
     const pay = nextPay(years, cfg, y, mm);
     return { filled, cash, pay, v: filled ? cash - n(pay.v) : null };
   }
@@ -625,9 +625,9 @@ function vMois() {
 function vTres() {
   const y = S.y, mm = S.mm, r = M(mm), m = r.m, cell = cells(y, `m.${mm}.`), [ny, nm] = C.next(y, mm), nx = C.month(S.years, S.cfg, ny, nm), nbase = `m.${nm}.`;
   const N = LONG[+nm - 1], name = LONG[+mm - 1], de = n => (/^[ao]/.test(n) ? 'd’' : 'de ') + n, amt = v => `<div class="num">${f2.format(clean(v))}</div>`;
-  const acc = visible(S.cfg.bank, m.bank).filter(([id, c]) => !c.h || C.n(m.bank?.[id]?.v)), pays = visible(S.cfg.rev, nx.m.rev).filter(([, c]) => c.pay);
+  const acc = visible(S.cfg.bank, m.bank).filter(([id, c]) => !c.h), pays = visible(S.cfg.rev, nx.m.rev).filter(([, c]) => c.pay);
   const pay = C.n(r.bank.pay.v), typed = pays.reduce((s, [id]) => s + C.n(nx.m.rev?.[id]?.v), 0), treso = r.bank.v, net = treso === null ? null : treso + r.saved;
-  const bas = acc.filter(([id, c]) => !c.h && C.n(m.bank?.[id]?.v) < -0.004).map(([id, c]) => `${esc(c.l.replace(/^Solde /, ''))} est à découvert de ${eur(-m.bank[id].v)}.`);
+  const bas = acc.filter(([id]) => C.n(m.bank?.[id]?.v) < -0.004).map(([id, c]) => `${esc(c.l.replace(/^Solde /, ''))} est à découvert de ${eur(-m.bank[id].v)}.`);
   if (treso !== null && treso < -0.004) bas.unshift(`À renflouer : il manque ${eur(-treso)} pour garder intacts les salaires ${de(N)}.`);
   const color = v => v === null ? '' : clean(v) < 0 ? 'minus' : 'plus', kpi = (l, v) => `<div><span>${l}</span><b class="${color(v)}">${v === null ? '–' : sign(v)}</b></div>`;
   return `<section class="band tres"><div class="w">${monthBar()}<div class="verdict"><span>Bilan net ${de(name)}</span><strong class="${color(net)}">${net === null ? '–' : sign(net)}</strong></div>
@@ -729,7 +729,7 @@ function epBlock(ms) {
 }
 
 function vPostes() {
-  const list = (k, t, add) => `<section><h2>${t}</h2>${C.sorted(S.cfg[k]).map(([id, c]) => `<div class="post"><input id="p-${k}-${id}" data-doc="config" data-t="${k}.${id}.l" value="${esc(c.l)}" aria-label="Nom du poste"><button type="button" data-a="off" data-k="${k}" data-id="${id}">${c.off || c.old ? 'Réactiver' : 'Masquer'}</button></div>`).join('')}<div class="act"><button type="button" data-a="addpost" data-k="${k}">${add}</button></div></section>`;
+  const list = (k, t, add) => `<section><h2>${t}</h2>${C.sorted(S.cfg[k]).filter(([, c]) => !c.h).map(([id, c]) => `<div class="post"><input id="p-${k}-${id}" data-doc="config" data-t="${k}.${id}.l" value="${esc(c.l)}" aria-label="Nom du poste"><button type="button" data-a="off" data-k="${k}" data-id="${id}">${c.off || c.old ? 'Réactiver' : 'Masquer'}</button></div>`).join('')}<div class="act"><button type="button" data-a="addpost" data-k="${k}">${add}</button></div></section>`;
   return `<p class="note lead">Renommez, ajoutez ou masquez des lignes. Un poste masqué reste visible dans les mois où il porte un montant.</p><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${list('dep', 'Dépenses', 'Ajouter un poste')}${list('rev', 'Revenus', 'Ajouter un revenu')}${list('bank', 'Comptes', 'Ajouter un compte')}</div>`;
 }
 
@@ -918,7 +918,7 @@ function sheets() {
       if (x.carry.v) rev.push([y, +mm, 'Bilan du mois précédent', r2(x.carry.v)]);
       if (x.inn) rev.push([y, +mm, 'Épargne vers compte courant', x.inn]);
       if (x.out) rev.push([y, +mm, 'Compte courant vers épargne', -x.out]);
-      for (const [id, c] of C.sorted(S.cfg.bank)) if (C.has(m.bank?.[id]?.v)) bank.push([y, +mm, c.l, m.bank[id].v]);
+      for (const [id, c] of C.sorted(S.cfg.bank)) if (!c.h && C.has(m.bank?.[id]?.v)) bank.push([y, +mm, c.l, m.bank[id].v]);
       if (x.bank.pay.v !== null) bank.push([y, +mm, 'Salaires déjà versés pour le mois suivant', -r2(x.bank.pay.v)]);
       for (const [, c] of C.live(m.memo)) memo.push([y, +mm, c.l, c.v ?? '']);
       bil.push([y, +mm, r2(x.bud), r2(x.real), r2(x.proj), r2(x.rev), r2(x.toDate), r2(x.planned), r2(x.bank.v), r2(x.saved)]);
