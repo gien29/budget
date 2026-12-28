@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-+UgkWc5HjNNoZKUe+/siKKOug05zb3OaZKdve7smMcs='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-AL/zX9HEJB5r6R8Nc0dvEY4k4ZBQvjbp9Ew+gY7Hlx0='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -145,11 +145,39 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 & .bar:not(.ov) i{background:var(--gauge)}& .track i{background:var(--gauge)}& .bars div:has(small.neg) .track i{background:var(--out)}& .ok .ck[aria-pressed=true] svg{stroke:#fff}}
 :root{--bg:light-dark(#f1f3f9,#0a0f1d);--card:light-dark(#fff,#131a2e);--deep:light-dark(#fff,#151d38);--on:var(--ink);--dim:var(--soft);--line:light-dark(#dfe4f0,#28324f);--fill:light-dark(#f1f3f9,#1e2743);--act:light-dark(#1d3075,#a9bcf7);--gauge:light-dark(#1d3075,#8fa5ea);--addbg:light-dark(#1d3075,#dfe6ff);--addfg:light-dark(#fff,#152046)}
 @media(max-width:720px){:root .band:not(.alert){box-shadow:0 0 0 8px var(--bg),inset 0 0 0 1px var(--line)}}
+/* barre du haut : logo, onglets au centre, commandes à droite */
+:root header .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+:root h1{line-height:0}h1 a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin-left:-8px;border-radius:14px}.logo{height:40px;width:auto;fill:light-dark(#111829,#fff)}.gate .slab .logo{height:56px;margin-bottom:10px}
+:root nav{gap:clamp(0px,1.1vw,18px);justify-self:center}:root nav a{padding:0 clamp(9px,1.5vw,22px);font-size:clamp(14px,.35vw + 11.4px,17px)}
+:root .tools{justify-self:end;margin:0;gap:2px}
+.tools .tb{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%}.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sun{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){& .sun{display:block}& .moon{display:none}}}[data-theme=dark]{& .sun{display:block}& .moon{display:none}}
+.set{position:relative}#menu{position:absolute;right:0;top:calc(100% + 6px);z-index:9;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 14px 40px #0005;display:grid;width:max-content;min-width:200px}#menu button{text-align:left;color:var(--ink);padding:0 16px;border-radius:13px;font-size:15px}
+#state,#state.err{display:flex;align-items:center;gap:8px;margin:0 8px 0 0}#state>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#state::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+#state.run::before{background:#2fd08a;animation:led .7s ease-in-out infinite alternate}#state.ok::before{animation:saved 2.6s ease-out}
+#state.err::before{background:var(--out);box-shadow:0 0 0 4px color-mix(in srgb,var(--out) 30%,transparent)}#state.err>span{position:static;width:auto;height:auto;clip-path:none;white-space:normal;line-height:1.2;max-width:230px}
+@keyframes led{from{opacity:.35}to{opacity:1;box-shadow:0 0 10px 3px #2fd08a99}}
+@keyframes saved{0%,55%{background:#2fd08a;box-shadow:0 0 12px 4px #2fd08aaa}15%{box-shadow:0 0 0 9px #2fd08a00,0 0 14px 5px #2fd08a}100%{background:var(--line);box-shadow:0 0 0 0 #2fd08a00}}
+@media(prefers-reduced-motion:reduce){#state.run::before{animation:none}#state.ok::before{animation:saved 2.6s steps(1)}}
+@media(max-width:720px){:root header .in{grid-template-columns:auto minmax(0,1fr);min-height:52px}:root nav{gap:0;justify-self:stretch}:root nav a{padding:0 2px;font-size:13px}.logo{height:36px}#state.err>span{max-width:none;font-size:13px}}
+:root .tools{max-width:100%}.tools .tb,.set{flex:none}
+@media(min-width:721px) and (max-width:1180px){#state{position:relative}#state.err>span{position:absolute;right:-12px;top:calc(100% + 16px);width:240px;z-index:8;background:var(--card);border:1px solid var(--out);border-radius:14px;padding:10px 14px}}
+@media(min-width:721px) and (max-width:900px){:root .slab strong{font-size:32px;white-space:nowrap}}
 .shut header,.shut #app{display:none}.shut{padding-bottom:0}#banner{position:sticky;top:0;z-index:5;background:#ffd9a0;color:#2b1a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}#banner button{background:#2b1a00;color:#fff;border-color:#2b1a00}
 #sdlg{width:min(560px,calc(100vw - 32px))}#sdlg p{margin:0}.gate input[type=file]{padding:9px}.gate input[type=file]::file-selector-button{font:inherit;margin-right:10px}
-</style></head>
+</style><script>// Jour ou nuit : le choix est gardé sur l'appareil, sinon on suit son réglage. Placé en tête de page pour éviter un flash.
+(() => {
+  const R = document.documentElement, mq = matchMedia('(prefers-color-scheme:dark)');
+  let t = null; try { t = localStorage.getItem('budget.theme'); } catch {}
+  const now = () => R.dataset.theme || (mq.matches ? 'dark' : 'light');
+  if (t === 'dark' || t === 'light') R.dataset.theme = t;
+  window.jourNuit = () => { const n = now() === 'dark' ? 'light' : 'dark'; R.dataset.theme = n; try { localStorage.setItem('budget.theme', n); } catch {} return n; };
+  window.modeActuel = now;
+})();
+</script></head>
 <body class="shut"><div id="banner" role="status" hidden></div>
-<div id="gate" class="gate"><section><div class="slab"><strong>Budget du foyer</strong></div>
+<div id="gate" class="gate"><section><div class="slab"><svg class="logo" viewBox="296 204 430 616" aria-hidden="true"><path d="M478 798C465 795 455 792 454 792C454 792 458 776 464 756C469 737 473 720 473 720C473 719 470 718 467 717C464 716 455 714 448 711C441 709 434 707 434 708C434 708 429 725 424 744C418 764 414 780 414 781C413 781 368 769 366 768C365 767 366 764 381 710L388 682 386 680C317 632 293 541 325 444C351 367 407 318 482 307L486 306 497 263C503 239 509 220 509 219C510 219 556 231 557 232C557 233 553 248 548 267C537 309 537 307 540 307C541 308 547 309 554 310C560 311 568 313 571 314C575 315 578 316 578 315C579 315 583 299 588 279C593 259 598 243 598 243C598 242 646 255 646 256C646 256 642 274 636 294C630 314 626 332 626 332C626 333 629 335 632 337C682 364 710 407 712 461L712 475 709 475C706 475 628 468 627 467C627 467 626 464 626 460C620 412 580 380 523 378C453 376 407 429 398 522C390 602 443 656 526 653C547 652 581 644 585 640C586 638 598 594 597 593C597 592 576 587 551 580C522 572 505 567 506 567C506 566 510 551 514 534C519 517 523 503 523 502C523 502 537 506 553 510C569 515 596 522 612 526C673 542 697 549 697 549C698 549 689 582 678 622C667 663 658 697 658 698C657 700 655 702 646 706C617 719 587 726 546 727L523 727 513 766C507 788 502 805 502 805C501 805 490 802 478 798z"/></svg><strong>Budget du foyer</strong></div>
 <div id="g0" class="box"><p style="margin:0">Ouverture de votre budget…</p></div>
 <div id="g1" class="box" hidden><p style="margin:0">Vos données restent dans votre Dropbox. Cette page n’accède qu’à son propre dossier.</p><button id="link" class="main" type="button">Se connecter à Dropbox</button><button id="manual" class="txt" type="button">La connexion ne revient pas ici ? Utiliser un code</button>
 <div id="mbox" class="box" hidden><a id="mlink" class="btn" target="_blank" rel="noopener noreferrer">Obtenir un code chez Dropbox</a><form id="mform" class="box"><label>Code affiché par Dropbox<input id="mcode" autocomplete="off" required></label><button>Valider le code</button></form></div></div>
@@ -158,9 +186,12 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 <p class="err" id="gerr" role="alert"></p></section></div>
 
 <header><div class="in">
-  <h1>Budget du foyer</h1>
+  <h1><a href="#mois" aria-label="Budget du foyer, retour au mois"><svg class="logo" viewBox="296 204 430 616" aria-hidden="true"><path d="M478 798C465 795 455 792 454 792C454 792 458 776 464 756C469 737 473 720 473 720C473 719 470 718 467 717C464 716 455 714 448 711C441 709 434 707 434 708C434 708 429 725 424 744C418 764 414 780 414 781C413 781 368 769 366 768C365 767 366 764 381 710L388 682 386 680C317 632 293 541 325 444C351 367 407 318 482 307L486 306 497 263C503 239 509 220 509 219C510 219 556 231 557 232C557 233 553 248 548 267C537 309 537 307 540 307C541 308 547 309 554 310C560 311 568 313 571 314C575 315 578 316 578 315C579 315 583 299 588 279C593 259 598 243 598 243C598 242 646 255 646 256C646 256 642 274 636 294C630 314 626 332 626 332C626 333 629 335 632 337C682 364 710 407 712 461L712 475 709 475C706 475 628 468 627 467C627 467 626 464 626 460C620 412 580 380 523 378C453 376 407 429 398 522C390 602 443 656 526 653C547 652 581 644 585 640C586 638 598 594 597 593C597 592 576 587 551 580C522 572 505 567 506 567C506 566 510 551 514 534C519 517 523 503 523 502C523 502 537 506 553 510C569 515 596 522 612 526C673 542 697 549 697 549C698 549 689 582 678 622C667 663 658 697 658 698C657 700 655 702 646 706C617 719 587 726 546 727L523 727 513 766C507 788 502 805 502 805C501 805 490 802 478 798z"/></svg></a></h1>
   <nav aria-label="Vues"><a href="#mois">Mois</a><a href="#tresorerie">Fin de mois</a><a href="#annee">Année</a><a href="#recurrents">Récurrents</a><a href="#postes">Postes</a></nav>
-  <div class="tools"><span id="state" role="status">Chargement…</span><button id="undo" type="button" disabled>Annuler</button><button id="export" type="button" hidden>Exporter</button><button id="sec" type="button">Dropbox</button></div>
+  <div class="tools"><span id="state" role="status"><span>Chargement…</span></span>
+    <button id="theme" class="tb" type="button" aria-label="Passer en mode jour ou nuit"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
+    <div class="set"><button id="gear" class="tb" type="button" aria-label="Réglages" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M10.3 4.8L10.5 2.2L13.5 2.2L13.7 4.8L15.9 5.7L17.9 4.0L20.0 6.1L18.3 8.1L19.2 10.3L21.8 10.5L21.8 13.5L19.2 13.7L18.3 15.9L20.0 17.9L17.9 20.0L15.9 18.3L13.7 19.2L13.5 21.8L10.5 21.8L10.3 19.2L8.1 18.3L6.1 20.0L4.0 17.9L5.7 15.9L4.8 13.7L2.2 13.5L2.2 10.5L4.8 10.3L5.7 8.1L4.0 6.1L6.1 4.0L8.1 5.7z"/></svg></button>
+    <div id="menu" hidden><button id="export" type="button" hidden>Exporter vers Excel</button><button id="sec" type="button">Dropbox et données</button></div></div></div>
 </div></header>
 <main id="app"><p class="msg">Chargement de vos données…</p></main>
 <div id="toast" role="status" hidden></div>
@@ -475,7 +506,21 @@ const undo = [];
 const VIEWS = ['mois', 'tresorerie', 'annee', 'recurrents', 'postes'];
 
 /* ---------- enregistrement ---------- */
-function status(t, err) { $('state').textContent = t; $('state').classList.toggle('err', !!err); }
+// Diode : éteinte au repos, verte pendant et après un enregistrement, rouge avec un message visible en cas d'échec.
+function status(t, err) {
+  const s = $('state'), k = err ? 'err' : /^Enregistrement/.test(t) ? 'run' : t === 'Enregistré' ? 'ok' : '';
+  s.firstElementChild.textContent = t; s.title = t; s.className = '';
+  if (k) { void s.offsetWidth; s.className = k; }
+}
+{
+  const g = $('gear'), m = $('menu'), show = on => { m.hidden = !on; g.setAttribute('aria-expanded', on); };
+  g.onclick = () => { show(m.hidden); if (!m.hidden) m.querySelector('button:not([hidden])')?.focus(); };
+  m.addEventListener('click', e => { if (e.target.closest('button')) show(false); });
+  addEventListener('pointerdown', e => { if (!m.hidden && !e.target.closest('.set')) show(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { show(false); g.focus(); } });
+  const label = () => { const l = modeActuel() === 'dark' ? 'Passer en mode jour' : 'Passer en mode nuit'; $('theme').setAttribute('aria-label', l); $('theme').title = l; };
+  $('theme').onclick = () => { jourNuit(); label(); }; label(); g.title = 'Réglages';
+}
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = isObj(b[k]) ? merge(isObj(o[k]) ? o[k] : {}, b[k]) : b[k]; return o; };
 // Le correctif inverse : ce qu'il faut réécrire pour revenir à l'état d'avant.
@@ -720,7 +765,6 @@ function morph(a, b) {
 function render() {
   if (!S.cfg) return;
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + S.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('undo').disabled = !undo.length;
   const t = document.createElement('main'); t.id = 'app';
   t.innerHTML = { mois: vMois, tresorerie: vTres, annee: vAnnee, recurrents: vRec, postes: vPostes }[S.view]();
   morph($('app'), t);
@@ -859,7 +903,13 @@ const acts = {
 };
 app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; leave(); acts[b.dataset.a]({ ...b.dataset }); render(); });
 function back() { const u = undo.pop(); if (u) save(u[0], u[1], false); render(); }
-$('undo').onclick = () => { leave(); back(); };
+// Ctrl + Z revient sur la dernière saisie, sauf pendant qu'on modifie une case.
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && !document.querySelector('dialog[open]')) {
+    const el = document.activeElement; if (el?.matches?.('input') && (el.dataset.f || (el._was !== undefined && el.value !== el._was))) return;
+    if (undo.length) { e.preventDefault(); if (el?.matches?.('input')) el.blur(); back(); toast('Dernière saisie annulée.'); }
+  }
+});
 
 const tip = $('tip');
 const place = (t, x, y) => { tip.textContent = t.dataset.tip; tip.hidden = false; tip.style.left = Math.max(8, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px'; };
