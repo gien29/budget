@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-UtU9dUIM6vwJSWKJyFhjgBvfHLol0kjTpuFJKwWEvtI='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-jyQdbzAitTQ8ejFL8nUnc+OzVX2HjggHyCz28tQVBIk=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-rbNMkzwYwcerKW7ndeTGAveZQIg/S0hU/2rv/GcUz2I='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -37,7 +37,7 @@ main{display:grid;gap:20px;padding-bottom:64px}main>:first-child:not(.band){marg
 .fbar{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--on) 18%,transparent);overflow:hidden;display:flex}.fbar i{display:block;height:100%}.fbar .a{background:var(--on)}.fbar .b{background:color-mix(in srgb,var(--on) 55%,transparent)}.fbar u{position:absolute;top:0;bottom:0;width:3px;background:#ff8f6b}
 .flow dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 0}.flow dt{font-size:14px;color:var(--dim);white-space:nowrap}.flow dd{margin:0;font-size:17px;font-weight:600;white-space:nowrap}
 .ka dt::before,.kb dt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--on);margin-right:6px}.kb dt::before{background:color-mix(in srgb,var(--on) 55%,transparent)}
-button.add,.gauges button{background:var(--addbg);color:var(--addfg);border-color:var(--addbg)}button.add:hover:not(:disabled),.gauges button:hover:not(:disabled){background:color-mix(in srgb,var(--addbg) 86%,var(--deep))}
+button.add{background:var(--addbg);color:var(--addfg);border-color:var(--addbg)}button.add:hover:not(:disabled){background:color-mix(in srgb,var(--addbg) 86%,var(--deep))}
 /* saisie : une seule grille par bloc, chiffres calés à droite sur la même ligne */
 .duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:20px;align-items:stretch}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -75,11 +75,9 @@ button.ck{width:32px;min-height:32px;height:32px;padding:0;display:grid;place-it
 .chart.epc{height:230px;border:0}.chart.epc,.ep .ax{gap:0}.chart.epc button{flex-direction:column;align-items:stretch;gap:0;border-radius:0}.chart.epc span{display:flex;flex-direction:column;align-items:center;gap:2px}.chart.epc .u{flex-direction:column-reverse;border-bottom:1px solid var(--ink)}.chart.epc i{flex:none;width:min(32px,80%);border-radius:0;min-height:0}.chart.epc .u i:last-child{border-radius:4px 4px 0 0}.chart.epc .d i{border-radius:0 0 4px 4px}.ep .ct,.ep .leg{flex-wrap:wrap}.ep .leg{gap:6px 18px}.ep .leg span{white-space:nowrap}.ep .scroll{margin-top:18px}
 .ckl{display:flex;align-items:center;gap:10px;color:var(--ink)}dialog .ckl input{width:20px;height:20px;accent-color:var(--act)}
 /* fin de mois */
-.tres .w{grid-template-columns:230px minmax(0,1fr) auto}.tres.alert{background:light-dark(#9c3216,#7d2a14);--dim:#f6d3c7}
-.verdict strong{font-size:36px;font-weight:650;letter-spacing:-.02em;line-height:1.1}.verdict p{margin:4px 0 0;color:var(--dim);max-width:56ch}
-.gauges{display:flex;gap:28px}.gauges div{display:grid;gap:2px;align-content:start}.gauges span,.gauges small{font-size:14px;color:var(--dim)}.gauges b{font-size:19px;font-weight:600;white-space:nowrap}.gauges button{min-height:36px;padding:0 12px;font-size:14px;margin-top:4px;color:#7d2a14}
-.next{display:flex;flex-direction:column}.big{display:grid;gap:2px;padding:18px 0 20px;border-top:1px solid var(--ink);margin-bottom:auto}.big strong{font-size:40px;font-weight:650;letter-spacing:-.02em;line-height:1.1}.big small{color:var(--soft);font-size:14px}
-.next .wide{margin-top:8px}.next .note{margin:14px 0 0}
+.tres .w{grid-template-columns:auto minmax(0,1fr) auto;gap:14px 36px}.verdict span{display:block;color:var(--dim);font-size:14px}.verdict strong{font-size:44px;font-weight:650;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gauges{display:flex;gap:40px}.gauges span{display:block;color:var(--dim);font-size:14px}.gauges b{font-size:24px;font-weight:700;white-space:nowrap}.bas{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid var(--line);color:var(--bad);font-weight:650}
+.trio .card{display:flex;flex-direction:column}.trio .tot{margin-top:auto}.trio .note{margin:10px 0 0}main>section.suite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.suite p{margin:0}
 /* année, récurrents, postes */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .year{display:flex;align-items:center;gap:4px;margin-left:-12px}.year b{font-size:26px;font-weight:650}.year .ic{border:0;background:none}
@@ -117,7 +115,7 @@ nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1p
 main{gap:12px}.duo{grid-template-columns:minmax(0,1fr)}.duo,.trio,.cols{gap:12px}.card,main>section:not(.band),.cols section{padding:16px}.card,main>section:not(.band,.keys){border-radius:var(--r)}
 .band .w{gap:6px 12px;padding-block:8px 12px;grid-template-columns:minmax(0,1fr) auto}.band:not(.tres) .mbar{grid-column:1}.band:not(.tres) .add{grid-column:2}.fore{grid-column:1/-1;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}.fore span{grid-column:1/-1}.fore strong{font-size:34px}.flow{grid-column:1/-1}
 .flow dl{gap:6px;margin-top:6px}.flow dt{font-size:13px}.flow dd{font-size:15px}.ka dt::before,.kb dt::before{width:7px;height:7px;margin-right:4px}
-.band.tres{position:static}.tres .w{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:18px}.verdict strong{font-size:32px}.gauges{display:grid;gap:0}.gauges div{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid color-mix(in srgb,var(--on) 20%,transparent);min-height:44px;padding-block:6px}.gauges small{display:none}.gauges button{grid-column:1/-1;min-height:44px;width:100%}
+.band.tres{position:static}.tres .w{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:18px}.verdict strong{font-size:36px}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gauges b{font-size:20px}.suite button{width:100%}
 .ebt{display:block}.dep{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"n v";gap:0 10px;padding-block:7px}.dep>.n{grid-area:n;padding:0}.dep>.re,.dep>.bu{grid-area:v}.deps:not(.eb) .dep>.bu,.deps.eb .dep>.re{display:none}.dep.th{padding-block:0}.rgs{columns:1}main>section.filters{padding:12px 16px}.filters input,.filters select{width:auto;flex:1 1 140px;height:44px;max-width:none}.filters>.seg{flex:1 1 100%}.seg button{flex:1;min-height:38px}.filters .end{flex:1 1 100%;margin:0}.deps.eb input.bu{background:var(--fill);color:var(--ink)}
 input{height:44px;font-size:16px}.ln{min-height:54px;grid-template-columns:minmax(0,1fr) 124px}.ln.th{min-height:30px}.tick{grid-template-columns:32px minmax(0,1fr) auto}.memo{grid-template-columns:minmax(0,1fr) 104px 32px}
 main>section.keys{grid-template-columns:minmax(0,1fr);padding:0}.slab strong{font-size:36px}.nums div{padding:12px 16px}.nums dd{font-size:19px}.nums small,.nums dt{font-size:13px}.chart{height:200px;gap:3px}.ax{gap:3px;font-size:13px}.ax span:nth-child(even){visibility:hidden}.bars div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bars .track{grid-column:1/-1;grid-row:2}th.name,td.name{min-width:118px}}
@@ -130,7 +128,7 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 /* Thème Doux : formes rondes, pêche et bleu nuit */
 :root{--fam:NunitoB,'Trebuchet MS';--bg:light-dark(#f1f3f9,#0c1120);--card:light-dark(#fff,#171f36);--ink:light-dark(#152046,#eef1fb);--soft:light-dark(#5a6485,#a5afce);--line:light-dark(#e3e7f2,#293350);--fill:light-dark(#f1f3f9,#222c48);--deep:light-dark(#ffd2c2,#243469);--on:light-dark(#152046,#fff);--dim:light-dark(#4d4a63,#c5cfee);--act:light-dark(#1d3075,#a9bcf7);--in:light-dark(#3553b8,#6482e0);--out:light-dark(#d9713a,#d97a48);--bad:light-dark(#b3282f,#ff9f96);--good:light-dark(#0b6b52,#74d3b1);--minus:light-dark(#a8192f,#ffb8a6);--addbg:light-dark(#1d3075,#ffd2c2);--addfg:light-dark(#fff,#152046);--onmain:var(--addfg);--r:24px;--ri:18px;--rb:22px}
 :root{& body{font-size:16px;font-weight:550}& h1,& h2{font-weight:850}& h2{font-size:20px}& .n{font-weight:700}& nav{align-self:center}& nav a{border-radius:20px;min-height:40px}& nav a[aria-current]{background:var(--fill);color:var(--act);box-shadow:none}
-& .band{width:min(1360px,100% - 2*var(--g));margin-top:16px;border-radius:30px;top:10px}& .band .w{width:calc(100% - 56px)}& .band.tres.alert{background:light-dark(#ffb9ae,#6b2230);--dim:light-dark(#5c2438,#ffd0cb)}& .gauges button{color:var(--addfg)}
+& .band{width:min(1360px,100% - 2*var(--g));margin-top:16px;border-radius:30px;top:10px}& .band .w{width:calc(100% - 56px)}
 & :is(.fore strong,.verdict strong,.slab strong,.big strong,.epk strong){font-weight:850;letter-spacing:-.02em}& .fbar{height:14px;border-radius:7px}& .bar{height:7px;border-radius:4px;& i{border-radius:4px}}& .fbar u{background:light-dark(#a8192f,#ffb3ac)}
 & button.main{background:var(--addbg);color:var(--addfg);border-color:var(--addbg)}& .seg{border-radius:22px}& .seg button{border-radius:18px}& dialog{border-radius:28px}& .pick [aria-current]{background:var(--addbg);color:var(--addfg)}& .chart i{border-radius:8px 8px 0 0}}
 @media(max-width:720px){:root{& nav{align-self:auto}& nav a{border-radius:0}& nav a[aria-current]{background:none}& .band{margin-top:10px;top:6px;border-radius:24px}& .band .w{width:calc(100% - 32px)}}}
@@ -140,11 +138,11 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 :root .band{box-shadow:0 0 0 12px var(--bg)}@media(max-width:720px){:root .band{box-shadow:0 0 0 8px var(--bg)}}
 /* Nuit neutre : fond discret, rouge et vert réservés aux montants */
 :root{--bad:light-dark(#c3182b,#ff6f6b);--good:light-dark(#0a7a4f,#46d39a);--minus:var(--bad);--plus:var(--good);--in:light-dark(#1b9f77,#2fb58c);--out:light-dark(#c5293a,#d63f4c);--onmain:var(--addfg)}
-:root{& .band.tres.alert{background:light-dark(#b81f2e,#a81d2b);--on:#fff;--dim:#ffdcdc;--minus:#fff;--addbg:#fff;--addfg:#8f1420;color:#fff}& .fbar u{background:var(--bad)}& .band:not(.alert){box-shadow:0 0 0 12px var(--bg),inset 0 0 0 1px var(--line)}& .slab{box-shadow:inset -1px 0 0 var(--line)}
+:root{& .fbar u{background:var(--bad)}& .band{box-shadow:0 0 0 12px var(--bg),inset 0 0 0 1px var(--line)}& .slab{box-shadow:inset -1px 0 0 var(--line)}
 & .fbar .a{background:var(--gauge)}& .fbar .b{background:color-mix(in srgb,var(--gauge) 48%,transparent)}& .ka dt::before{background:var(--gauge)}& .kb dt::before{background:color-mix(in srgb,var(--gauge) 48%,transparent)}
 & .bar:not(.ov) i{background:var(--gauge)}& .track i{background:var(--gauge)}& .bars div:has(small.neg) .track i{background:var(--out)}& .ok .ck[aria-pressed=true] svg{stroke:#fff}}
 :root{--bg:light-dark(#f1f3f9,#0a0f1d);--card:light-dark(#fff,#131a2e);--deep:light-dark(#fff,#151d38);--on:var(--ink);--dim:var(--soft);--line:light-dark(#dfe4f0,#28324f);--fill:light-dark(#f1f3f9,#1e2743);--act:light-dark(#1d3075,#a9bcf7);--gauge:light-dark(#1d3075,#8fa5ea);--addbg:light-dark(#1d3075,#dfe6ff);--addfg:light-dark(#fff,#152046)}
-@media(max-width:720px){:root .band:not(.alert){box-shadow:0 0 0 8px var(--bg),inset 0 0 0 1px var(--line)}}
+@media(max-width:720px){:root .band{box-shadow:0 0 0 8px var(--bg),inset 0 0 0 1px var(--line)}}
 /* barre du haut : logo, onglets au centre, commandes à droite */
 :root header .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
 :root h1{line-height:0}h1 a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin-left:-8px;border-radius:14px}.logo{height:40px;width:auto;fill:light-dark(#111829,#fff)}.gate .slab .logo{height:56px;margin-bottom:10px}
@@ -430,7 +428,7 @@ const Calc = (() => {
     const filled = live(cfg.bank).some(([id]) => has(m.bank?.[id]?.v));
     const cash = live(m.bank).reduce((s, [, b]) => s + n(b.v), 0);
     const pay = nextPay(years, cfg, y, mm);
-    return { filled, cash, pay, v: filled && pay.v !== null ? cash - pay.v : null };
+    return { filled, cash, pay, v: filled ? cash - n(pay.v) : null };
   }
 
   // Report du mois précédent : saisi, ou repris du solde net quand carry.auto est vrai.
@@ -570,8 +568,6 @@ const visible = (list, vals) => C.sorted(list).filter(([id, c]) => !(c.old || c.
 
 const sign0 = v => (Math.round(v) > 0 ? '+' : '') + eur0(v);
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-// Budget non dépensé par poste : une marge de sécurité, donc un bonus. Sans effet sur le renflouement.
-const left = r => visible(S.cfg.dep, r.m.dep).map(([id, c]) => { const b = C.budget(r.m, id), x = C.n(r.m.dep?.[id]?.r); return { l: c.l, b, x, a: Math.max(0, b - x) }; }).filter(p => p.a > 0.004).sort((p, q) => q.a - p.a);
 const monthBar = () => `<div class="mbar"><button type="button" class="ic" data-a="step" data-d="-1" aria-label="Mois précédent">‹</button><button type="button" class="mname" data-a="pick">${cap(LONG[+S.mm - 1])} <span>${S.y}</span></button><button type="button" class="ic" data-a="step" data-d="1" aria-label="Mois suivant">›</button></div>`;
 const cells = (y, base) => (k, c, label) => inp(y, base + k + '.v', base + k + '.x', c, label);
 const line = (l, field, hint = '', end = '') => `<div class="ln"><div class="n">${l}${hint}</div>${field}${end}</div>`;
@@ -625,43 +621,28 @@ function vMois() {
   <section class="card memos"><div class="ct"><h2>À prévoir</h2><button type="button" class="txt" data-a="addmemo">Ajouter une ligne</button></div><p class="note">${memo ? 'Pense-bête, sans effet sur les totaux.' : 'Notez ici une dépense à ne pas oublier. Sans effet sur les totaux.'}</p>${memo}</section></div>`;
 }
 
-// Point bas de chaque compte : solde, moins l'argent du mois suivant déjà arrivé et les dépenses encore attendues,
-// tous deux portés par le compte principal (le premier de la liste).
-function lows(r, due) {
-  const acc = visible(S.cfg.bank, r.m.bank), out = [], neg = acc.filter(([id, c]) => c.h), pay = C.n(r.bank.pay.v);
-  acc.filter(([, c]) => !c.h).forEach(([id, c], i) => {
-    const v = r.m.bank?.[id]?.v, bal = C.n(v) + (i ? 0 : neg.reduce((s, [k]) => s + C.n(r.m.bank?.[k]?.v), 0)), low = bal - (i ? 0 : pay + due);
-    out.push({ id, l: c.l.replace(/^Soldes? /, ''), set: C.has(v), main: !i, low, need: C.has(v) && low < -0.004 ? Math.ceil(-low / 10 - 1e-9) * 10 : 0 });
-  });
-  return out;
-}
-
+// Fin de mois. Soldes relevés moins salaires déjà versés = solde Tréso ; plus l'épargne nette du mois = bilan net.
 function vTres() {
-  const y = S.y, mm = S.mm, r = M(mm), m = r.m, base = `m.${mm}.`, cell = cells(y, base), [ny, nm] = C.next(y, mm), N = LONG[+nm - 1], name = LONG[+mm - 1];
-  const todo = left(r), bonus = todo.reduce((s, p) => s + p.a, 0), due = C.n(m.du?.v), acc = lows(r, due), main = acc[0], total = acc.reduce((s, a) => s + a.need, 0), known = main?.set, pay = r.bank.pay;
-  const nx = C.month(S.years, S.cfg, ny, nm), nbase = `m.${nm}.`, nbud = Object.values(nx.m.dep || {}).some(d => C.has(d?.b)), start = known ? acc.reduce((s, a) => s + a.low + a.need, 0) : null;
-  // Salaires pas encore versés : on reprend ceux du mois en cours pour estimer le suivant.
-  const est = visible(S.cfg.rev, m.rev).filter(([id, c]) => c.pay === 'salaire' && !C.has(nx.m.rev?.[id]?.v)).reduce((s, [id]) => s + C.n(m.rev?.[id]?.v), 0), nown = nx.own + est;
-  const nplan = start === null ? null : (nx.carry.auto || !C.has(nx.m.carry?.v) ? start : nx.carry.v) + nown + nx.inn - nx.out - nx.proj;
-  const verdict = !known ? ['Relevez vos soldes', 'Saisissez le solde de vos comptes pour savoir s’il faut renflouer.'] : total ? [`Renflouez de ${eur0(total)}`, `Sans virement, ${acc.filter(a => a.need).map(a => `${a.l} descendrait à ${eur(a.low)}`).join(' et ')}${due > 0.004 ? ' une fois les dépenses attendues passées' : ''}.`] : ['Rien à renflouer', `Aucun compte ne passe sous 0 € d’ici la fin ${/^[ao]/.test(name) ? 'd’' : 'de '}${name}.`];
-  const payIds = C.sorted(S.cfg.rev).filter(([, c]) => c.pay && !c.off && !c.old);
-  return `<section class="band tres ${total ? 'alert' : ''}"><div class="w">${monthBar()}<div class="verdict"><strong>${verdict[0]}</strong><p>${verdict[1]}</p></div>
-  <div class="gauges">${acc.map(a => `<div><span>${esc(a.l)}</span><b class="${a.set && a.low < -0.004 ? 'minus' : ''}">${a.set ? eur(a.low) : '–'}</b>${a.need ? `<button type="button" data-a="refill" data-id="${a.id}" data-v="${a.need}">Virement de ${eur0(a.need)} fait</button>` : `<small>${a.set ? 'au plus bas' : 'solde à saisir'}</small>`}</div>`).join('')}</div></div></section>
-  <div class="w trio"><section class="card"><div class="ct"><h2>1. Vos comptes aujourd’hui</h2></div><div class="ln th"><div class="n">Compte</div><div>Solde</div></div>
-  ${visible(S.cfg.bank, m.bank).map(([id, c]) => line(esc(c.l), cell('bank.' + id, m.bank?.[id], c.l), c.h ? `<small>${esc(c.h.toLowerCase())}</small>` : '')).join('')}
-  <div class="ct sub"><h2>Salaires de ${N}</h2></div><p class="note">À remplir une fois versés, dans les derniers jours de ${name}. Mettez aussi le solde du compte à jour : ils sont mis de côté pour ${N}.</p>
-  ${payIds.map(([id, c]) => line(esc(c.l), inp(ny, nbase + `rev.${id}.v`, nbase + `rev.${id}.x`, nx.m.rev?.[id], c.l + ' de ' + N))).join('')}
-  ${pay.auto ? '' : line('Montant mis de côté', cell('sal', m.sal, 'Salaires mis de côté'), '<small><button type="button" class="txt" data-a="autopay">Saisi à la main, revenir au calcul</button></small>')}</section>
-  <section class="card"><div class="ct"><h2>2. Encore à débiter</h2></div>
-  ${line('Dépenses attendues', cell('du', m.du, 'Dépenses attendues'), `<small>avant la fin ${/^[ao]/.test(name) ? 'd’' : 'de '}${name}</small>`)}
-  <p class="note">Seulement ce que vous savez devoir encore payer. Laissez vide s’il n’y a plus rien.</p>
-  <div class="ct sub"><h2>Budgets non dépensés</h2><strong class="pos">${todo.length ? '+' : ''}${eur0(bonus)}</strong></div><p class="note">${todo.length ? 'Votre marge du mois. C’est un bonus, sans effet sur le renflouement.' : 'Tous les budgets du mois sont consommés.'}</p>
-  ${todo.map(p => `<div class="ln"><div class="n">${esc(p.l)}<small>${f2.format(p.x)} sur ${f2.format(p.b)}</small></div><div class="num">${f2.format(p.a)}</div></div>`).join('')}</section>
-  <section class="card next"><div class="ct"><h2>3. ${cap(N)} ${ny}</h2></div>
-  ${line('Report de ' + name, `<div class="num">${start === null ? '–' : f2.format(clean(start))}</div>`, total ? '<small>virement compris</small>' : '')}${line('Revenus', `<div class="num">${f2.format(nown)}</div>`, est ? `<small>salaires estimés d’après ${name}</small>` : '')}${line('Budgets de dépenses', `<div class="num">${f2.format(nx.proj)}</div>`)}
-  <div class="big"><span>Bilan prévu fin ${N}</span><strong class="${nplan !== null && nplan < 0 ? 'neg' : ''}">${nplan === null || !nbud ? '–' : sign0(nplan)}</strong><small>${!nbud ? `Les budgets de ${N} ne sont pas encore prêts.` : nplan === null ? 'Saisissez d’abord vos soldes.' : 'Si tous les budgets sont dépensés.'}</small></div>
-  <button type="button" class="main wide" data-a="nextm">Passer à ${N}</button>
-  ${r.bank.v === null ? '' : `<p class="note">Contrôle : bilan de ${name} ${sign(r.toDate)}, solde net en banque ${sign(r.bank.v)}.</p>`}</section></div>`;
+  const y = S.y, mm = S.mm, r = M(mm), m = r.m, cell = cells(y, `m.${mm}.`), [ny, nm] = C.next(y, mm), nx = C.month(S.years, S.cfg, ny, nm), nbase = `m.${nm}.`;
+  const N = LONG[+nm - 1], name = LONG[+mm - 1], de = n => (/^[ao]/.test(n) ? 'd’' : 'de ') + n, amt = v => `<div class="num">${f2.format(clean(v))}</div>`;
+  const acc = visible(S.cfg.bank, m.bank).filter(([id, c]) => !c.h || C.n(m.bank?.[id]?.v)), pays = visible(S.cfg.rev, nx.m.rev).filter(([, c]) => c.pay);
+  const pay = C.n(r.bank.pay.v), typed = pays.reduce((s, [id]) => s + C.n(nx.m.rev?.[id]?.v), 0), treso = r.bank.v, net = treso === null ? null : treso + r.saved;
+  const bas = acc.filter(([id, c]) => !c.h && C.n(m.bank?.[id]?.v) < -0.004).map(([id, c]) => `${esc(c.l.replace(/^Solde /, ''))} est à découvert de ${eur(-m.bank[id].v)}.`);
+  if (treso !== null && treso < -0.004) bas.unshift(`À renflouer : il manque ${eur(-treso)} pour garder intacts les salaires ${de(N)}.`);
+  const color = v => v === null ? '' : clean(v) < 0 ? 'minus' : 'plus', kpi = (l, v) => `<div><span>${l}</span><b class="${color(v)}">${v === null ? '–' : sign(v)}</b></div>`;
+  return `<section class="band tres"><div class="w">${monthBar()}<div class="verdict"><span>Bilan net ${de(name)}</span><strong class="${color(net)}">${net === null ? '–' : sign(net)}</strong></div>
+  <div class="gauges">${kpi('Solde Tréso', treso)}${kpi('Épargne du mois', r.saved)}</div>${bas.length ? `<p class="bas" role="status">${bas.join(' ')}</p>` : ''}</div></section>
+  <div class="w trio"><section class="card"><div class="ct"><h2>Soldes des comptes</h2></div>
+  ${acc.map(([id, c]) => line(esc(c.l), cell('bank.' + id, m.bank?.[id], c.l))).join('')}
+  <div class="ln tot"><div class="n">Total des soldes</div>${amt(r.bank.cash)}</div></section>
+  <section class="card"><div class="ct"><h2>Salaires versés pour ${N}</h2></div>
+  ${pays.map(([id, c]) => line(esc(c.l), inp(ny, nbase + `rev.${id}.v`, nbase + `rev.${id}.x`, nx.m.rev?.[id], c.l + ' pour ' + N))).join('')}
+  ${!r.bank.pay.auto && Math.abs(pay - typed) > 0.004 ? line('Total saisi à la main', cell('sal', m.sal, 'Total des salaires versés'), '<small><button type="button" class="txt" data-a="autopay">Revenir à la somme des lignes</button></small>') : ''}
+  <div class="ln tot"><div class="n">À déduire des soldes</div>${amt(-pay)}</div><p class="note">Déjà compris dans vos soldes. Ils s’inscrivent aussi dans les revenus ${de(N)}.</p></section>
+  <section class="card"><div class="ct"><h2>Épargne ${de(name)}</h2><a class="txt" href="#mois">Modifier dans Mois</a></div>
+  ${line('Mis en épargne', amt(r.out), '<small>compte courant vers livret</small>')}${line('Repris sur l’épargne', amt(-r.inn), '<small>livret vers compte courant</small>')}
+  <div class="ln tot"><div class="n">Épargne du mois</div>${amt(r.saved)}</div></section></div>
+  <section class="suite"><p>Report vers ${N} : <b>${nx.carry.auto ? treso === null ? '–' : eur(treso) : eur(nx.carry.v)}</b>${nx.carry.auto ? '' : ' (saisi à la main)'}</p><button type="button" class="main" data-a="nextm">Passer à ${N}</button></section>`;
 }
 
 function vAnnee() {
@@ -799,7 +780,12 @@ function commit(el) {
   if (v === undefined) { el.classList.add('no'); toast(`« ${txt} » n’est pas un montant lisible. L’ancienne valeur est conservée.`); el.value = was; setTimeout(() => { el.classList.remove('no'); render(); }, 2500); return; }
   let p = nest(el._p, v);
   if (el._x) p = merge(p, nest(el._x, C.isExpr(txt) ? txt.replace(/^=/, '') : null));
-  const doc = el._doc, path = el._p; save(doc, p);
+  const doc = el._doc, path = el._p, q = /^m\.(\d\d)\.rev\.(\w+)\.v$/.exec(path);
+  if (q && S.cfg.rev[q[2]]?.pay) {
+    const [py, pm] = C.prev(+doc, q[1]), sal = C.get(S.years, py, pm).sal, now = C.get(S.years, +doc, q[1]).rev, sum = C.sorted(S.cfg.rev).filter(([, c]) => c.pay).reduce((s, [id]) => s + C.n(now?.[id]?.v), 0);
+    if (C.has(sal?.v) && Math.abs(sal.v - sum) < 0.005) save(String(py), { m: { [pm]: { sal: { v: null, x: null } } } }, false);
+  }
+  save(doc, p);
   if (el.dataset.rec) {
     const [, id, mm] = path.split('.');
     if (mm !== '12') toast(`${cap(LONG[+mm - 1])} modifié.`, 'Recopier jusqu’à décembre', () => save(doc, { rec: { [id]: Object.fromEntries(MM.filter(x => x > mm).map(x => [x, v])) } }));
@@ -855,11 +841,6 @@ const acts = {
     const say = () => { const [k, id] = $('d-k').value.split('.'), cur = C.n(m[k]?.[id]?.[k === 'dep' ? 'r' : 'v']), v = C.parse($('d-v').value); $('d-n').textContent = `Total du poste : ${eur(cur)}${C.has(v) ? ' → ' + eur(cur + v) : ''}`; };
     if (S.lastK) $('d-k').value = S.lastK; if (!$('d-k').value) $('d-k').selectedIndex = 0;
     g.querySelector('form').oninput = say; say(); $('d-v').focus();
-  },
-  refill(d) {
-    const m = C.get(S.years, S.y, S.mm), plus = (c, v) => { const t = Math.round((C.n(c?.v) + v) * 100) / 100, r = raw(c); return { v: t, x: r ? r + '+' + v : null }; };
-    save(String(S.y), { m: { [S.mm]: { epIn: plus(m.epIn, +d.v), bank: { [d.id]: plus(m.bank?.[d.id], +d.v) } } } });
-    toast(`${eur0(+d.v)} ajoutés au solde et à l’épargne reprise.`, 'Annuler', back);
   },
   nextm() { [S.y, S.mm] = C.next(S.y, S.mm); S.delta = null; location.hash = 'mois'; scrollTo(0, 0); },
   rv: d => { S.rv = d.v; },
