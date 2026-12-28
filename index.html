@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-AL/zX9HEJB5r6R8Nc0dvEY4k4ZBQvjbp9Ew+gY7Hlx0='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-UtU9dUIM6vwJSWKJyFhjgBvfHLol0kjTpuFJKwWEvtI='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -164,6 +164,7 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 :root .tools{max-width:100%}.tools .tb,.set{flex:none}
 @media(min-width:721px) and (max-width:1180px){#state{position:relative}#state.err>span{position:absolute;right:-12px;top:calc(100% + 16px);width:240px;z-index:8;background:var(--card);border:1px solid var(--out);border-radius:14px;padding:10px 14px}}
 @media(min-width:721px) and (max-width:900px){:root .slab strong{font-size:32px;white-space:nowrap}}
+.ct strong{font-size:19px;font-weight:800;white-space:nowrap}
 .shut header,.shut #app{display:none}.shut{padding-bottom:0}#banner{position:sticky;top:0;z-index:5;background:#ffd9a0;color:#2b1a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}#banner button{background:#2b1a00;color:#fff;border-color:#2b1a00}
 #sdlg{width:min(560px,calc(100vw - 32px))}#sdlg p{margin:0}.gate input[type=file]{padding:9px}.gate input[type=file]::file-selector-button{font:inherit;margin-right:10px}
 </style><script>// Jour ou nuit : le choix est gardé sur l'appareil, sinon on suit son réglage. Placé en tête de page pour éviter un flash.
@@ -569,7 +570,7 @@ const visible = (list, vals) => C.sorted(list).filter(([id, c]) => !(c.old || c.
 
 const sign0 = v => (Math.round(v) > 0 ? '+' : '') + eur0(v);
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-// Ce qui reste à dépenser par poste : budget moins réalisé, rien si le poste est dépassé. Même calcul que « À venir » dans l'onglet Mois.
+// Budget non dépensé par poste : une marge de sécurité, donc un bonus. Sans effet sur le renflouement.
 const left = r => visible(S.cfg.dep, r.m.dep).map(([id, c]) => { const b = C.budget(r.m, id), x = C.n(r.m.dep?.[id]?.r); return { l: c.l, b, x, a: Math.max(0, b - x) }; }).filter(p => p.a > 0.004).sort((p, q) => q.a - p.a);
 const monthBar = () => `<div class="mbar"><button type="button" class="ic" data-a="step" data-d="-1" aria-label="Mois précédent">‹</button><button type="button" class="mname" data-a="pick">${cap(LONG[+S.mm - 1])} <span>${S.y}</span></button><button type="button" class="ic" data-a="step" data-d="1" aria-label="Mois suivant">›</button></div>`;
 const cells = (y, base) => (k, c, label) => inp(y, base + k + '.v', base + k + '.x', c, label);
@@ -637,12 +638,12 @@ function lows(r, due) {
 
 function vTres() {
   const y = S.y, mm = S.mm, r = M(mm), m = r.m, base = `m.${mm}.`, cell = cells(y, base), [ny, nm] = C.next(y, mm), N = LONG[+nm - 1], name = LONG[+mm - 1];
-  const todo = left(r), due = r.due, acc = lows(r, due), main = acc[0], total = acc.reduce((s, a) => s + a.need, 0), known = main?.set, pay = r.bank.pay;
+  const todo = left(r), bonus = todo.reduce((s, p) => s + p.a, 0), due = C.n(m.du?.v), acc = lows(r, due), main = acc[0], total = acc.reduce((s, a) => s + a.need, 0), known = main?.set, pay = r.bank.pay;
   const nx = C.month(S.years, S.cfg, ny, nm), nbase = `m.${nm}.`, nbud = Object.values(nx.m.dep || {}).some(d => C.has(d?.b)), start = known ? acc.reduce((s, a) => s + a.low + a.need, 0) : null;
   // Salaires pas encore versés : on reprend ceux du mois en cours pour estimer le suivant.
   const est = visible(S.cfg.rev, m.rev).filter(([id, c]) => c.pay === 'salaire' && !C.has(nx.m.rev?.[id]?.v)).reduce((s, [id]) => s + C.n(m.rev?.[id]?.v), 0), nown = nx.own + est;
   const nplan = start === null ? null : (nx.carry.auto || !C.has(nx.m.carry?.v) ? start : nx.carry.v) + nown + nx.inn - nx.out - nx.proj;
-  const verdict = !known ? ['Relevez vos soldes', 'Saisissez le solde de vos comptes pour savoir s’il faut renflouer.'] : total ? [`Renflouez de ${eur0(total)}`, `Sans virement, ${acc.filter(a => a.need).map(a => `${a.l} descendrait à ${eur(a.low)}`).join(' et ')}${due > 0.004 ? ' si tous les budgets du mois sont dépensés' : ''}.`] : ['Rien à renflouer', `Aucun compte ne passe sous 0 € d’ici la fin ${/^[ao]/.test(name) ? 'd’' : 'de '}${name}.`];
+  const verdict = !known ? ['Relevez vos soldes', 'Saisissez le solde de vos comptes pour savoir s’il faut renflouer.'] : total ? [`Renflouez de ${eur0(total)}`, `Sans virement, ${acc.filter(a => a.need).map(a => `${a.l} descendrait à ${eur(a.low)}`).join(' et ')}${due > 0.004 ? ' une fois les dépenses attendues passées' : ''}.`] : ['Rien à renflouer', `Aucun compte ne passe sous 0 € d’ici la fin ${/^[ao]/.test(name) ? 'd’' : 'de '}${name}.`];
   const payIds = C.sorted(S.cfg.rev).filter(([, c]) => c.pay && !c.off && !c.old);
   return `<section class="band tres ${total ? 'alert' : ''}"><div class="w">${monthBar()}<div class="verdict"><strong>${verdict[0]}</strong><p>${verdict[1]}</p></div>
   <div class="gauges">${acc.map(a => `<div><span>${esc(a.l)}</span><b class="${a.set && a.low < -0.004 ? 'minus' : ''}">${a.set ? eur(a.low) : '–'}</b>${a.need ? `<button type="button" data-a="refill" data-id="${a.id}" data-v="${a.need}">Virement de ${eur0(a.need)} fait</button>` : `<small>${a.set ? 'au plus bas' : 'solde à saisir'}</small>`}</div>`).join('')}</div></div></section>
@@ -651,9 +652,11 @@ function vTres() {
   <div class="ct sub"><h2>Salaires de ${N}</h2></div><p class="note">À remplir une fois versés, dans les derniers jours de ${name}. Mettez aussi le solde du compte à jour : ils sont mis de côté pour ${N}.</p>
   ${payIds.map(([id, c]) => line(esc(c.l), inp(ny, nbase + `rev.${id}.v`, nbase + `rev.${id}.x`, nx.m.rev?.[id], c.l + ' de ' + N))).join('')}
   ${pay.auto ? '' : line('Montant mis de côté', cell('sal', m.sal, 'Salaires mis de côté'), '<small><button type="button" class="txt" data-a="autopay">Saisi à la main, revenir au calcul</button></small>')}</section>
-  <section class="card"><div class="ct"><h2>2. Ce qui reste à dépenser</h2><a class="txt" href="#mois">Page Mois</a></div><div class="ln th"><div class="n">Poste, budget moins réalisé</div><div>Reste</div></div>
-  ${todo.length ? todo.map(p => `<div class="ln"><div class="n">${esc(p.l)}<small>${f2.format(p.b)} − ${f2.format(p.x)}</small></div><div class="num">${f2.format(p.a)}</div></div>`).join('') : '<p class="empty">Tous les budgets du mois sont consommés.</p>'}
-  <div class="ln tot"><div class="n">Encore à débiter</div><div class="num">${f2.format(clean(due))}</div></div>${todo.length ? '<p class="note">Si un poste ne bougera plus ce mois-ci, ramenez son budget au réalisé dans la page Mois : il sortira du calcul.</p>' : ''}</section>
+  <section class="card"><div class="ct"><h2>2. Encore à débiter</h2></div>
+  ${line('Dépenses attendues', cell('du', m.du, 'Dépenses attendues'), `<small>avant la fin ${/^[ao]/.test(name) ? 'd’' : 'de '}${name}</small>`)}
+  <p class="note">Seulement ce que vous savez devoir encore payer. Laissez vide s’il n’y a plus rien.</p>
+  <div class="ct sub"><h2>Budgets non dépensés</h2><strong class="pos">${todo.length ? '+' : ''}${eur0(bonus)}</strong></div><p class="note">${todo.length ? 'Votre marge du mois. C’est un bonus, sans effet sur le renflouement.' : 'Tous les budgets du mois sont consommés.'}</p>
+  ${todo.map(p => `<div class="ln"><div class="n">${esc(p.l)}<small>${f2.format(p.x)} sur ${f2.format(p.b)}</small></div><div class="num">${f2.format(p.a)}</div></div>`).join('')}</section>
   <section class="card next"><div class="ct"><h2>3. ${cap(N)} ${ny}</h2></div>
   ${line('Report de ' + name, `<div class="num">${start === null ? '–' : f2.format(clean(start))}</div>`, total ? '<small>virement compris</small>' : '')}${line('Revenus', `<div class="num">${f2.format(nown)}</div>`, est ? `<small>salaires estimés d’après ${name}</small>` : '')}${line('Budgets de dépenses', `<div class="num">${f2.format(nx.proj)}</div>`)}
   <div class="big"><span>Bilan prévu fin ${N}</span><strong class="${nplan !== null && nplan < 0 ? 'neg' : ''}">${nplan === null || !nbud ? '–' : sign0(nplan)}</strong><small>${!nbud ? `Les budgets de ${N} ne sont pas encore prêts.` : nplan === null ? 'Saisissez d’abord vos soldes.' : 'Si tous les budgets sont dépensés.'}</small></div>
