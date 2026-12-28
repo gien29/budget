@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-JANhBePxC5zjbW8IylLKRuXdbN/XYCWXAaS+0jqLQgo='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-h3AUfYxiU7NTcUmZnzP+x9a9z3r9+vHYWWevENA32bU=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-+UgkWc5HjNNoZKUe+/siKKOug05zb3OaZKdve7smMcs='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -26,7 +26,7 @@ main{display:grid;gap:20px;padding-bottom:64px}main>:first-child:not(.band){marg
 .ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}.ct .txt{flex:none;font-size:14px;min-height:0;white-space:nowrap}.ct.sub{margin-top:28px;margin-bottom:0}
 .note{color:var(--soft);font-size:14px;margin:4px 0 8px;max-width:72ch}.msg{padding:48px 0;color:var(--soft)}.empty{color:var(--soft);margin:0;padding:14px 0}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.neg{color:var(--bad)}.pos{color:var(--good)}.minus{color:var(--minus)}
+.neg{color:var(--bad)}.pos{color:var(--good)}.minus{color:var(--minus)}.plus{color:var(--plus,inherit)}
 /* bandeau : le bilan prévu reste visible pendant la saisie */
 .band{background:var(--deep);color:var(--on);position:sticky;top:0;z-index:3}
 .band .w{display:grid;grid-template-columns:230px auto minmax(0,1fr) auto;gap:16px 40px;align-items:center;padding-block:16px}
@@ -138,6 +138,13 @@ a.txt{color:var(--act);text-decoration:none}a.txt:hover{text-decoration:underlin
 :root dialog::backdrop{background:#0b1228a6}
 :root button.main:hover:not(:disabled){background:color-mix(in srgb,var(--addbg) 86%,var(--ink))}
 :root .band{box-shadow:0 0 0 12px var(--bg)}@media(max-width:720px){:root .band{box-shadow:0 0 0 8px var(--bg)}}
+/* Nuit neutre : fond discret, rouge et vert réservés aux montants */
+:root{--bad:light-dark(#c3182b,#ff6f6b);--good:light-dark(#0a7a4f,#46d39a);--minus:var(--bad);--plus:var(--good);--in:light-dark(#1b9f77,#2fb58c);--out:light-dark(#c5293a,#d63f4c);--onmain:var(--addfg)}
+:root{& .band.tres.alert{background:light-dark(#b81f2e,#a81d2b);--on:#fff;--dim:#ffdcdc;--minus:#fff;--addbg:#fff;--addfg:#8f1420;color:#fff}& .fbar u{background:var(--bad)}& .band:not(.alert){box-shadow:0 0 0 12px var(--bg),inset 0 0 0 1px var(--line)}& .slab{box-shadow:inset -1px 0 0 var(--line)}
+& .fbar .a{background:var(--gauge)}& .fbar .b{background:color-mix(in srgb,var(--gauge) 48%,transparent)}& .ka dt::before{background:var(--gauge)}& .kb dt::before{background:color-mix(in srgb,var(--gauge) 48%,transparent)}
+& .bar:not(.ov) i{background:var(--gauge)}& .track i{background:var(--gauge)}& .bars div:has(small.neg) .track i{background:var(--out)}& .ok .ck[aria-pressed=true] svg{stroke:#fff}}
+:root{--bg:light-dark(#f1f3f9,#0a0f1d);--card:light-dark(#fff,#131a2e);--deep:light-dark(#fff,#151d38);--on:var(--ink);--dim:var(--soft);--line:light-dark(#dfe4f0,#28324f);--fill:light-dark(#f1f3f9,#1e2743);--act:light-dark(#1d3075,#a9bcf7);--gauge:light-dark(#1d3075,#8fa5ea);--addbg:light-dark(#1d3075,#dfe6ff);--addfg:light-dark(#fff,#152046)}
+@media(max-width:720px){:root .band:not(.alert){box-shadow:0 0 0 8px var(--bg),inset 0 0 0 1px var(--line)}}
 .shut header,.shut #app{display:none}.shut{padding-bottom:0}#banner{position:sticky;top:0;z-index:5;background:#ffd9a0;color:#2b1a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}#banner button{background:#2b1a00;color:#fff;border-color:#2b1a00}
 #sdlg{width:min(560px,calc(100vw - 32px))}#sdlg p{margin:0}.gate input[type=file]{padding:9px}.gate input[type=file]::file-selector-button{font:inherit;margin-right:10px}
 </style></head>
@@ -543,9 +550,9 @@ function vMois() {
   const top = Math.max(1, r.rev, r.proj), pc = v => Math.max(0, v) / top * 100, over = r.proj > r.rev;
   const band = `<section class="band"><div class="w">
     ${monthBar()}
-    <div class="fore"><span>Bilan prévu en fin de mois</span><strong class="${r.started && r.planned < -0.004 ? 'minus' : ''}">${r.started ? sign0(r.planned) : '–'}</strong>${S.delta ? `<em>${sign(S.delta)} avec la dernière saisie</em>` : `<em>${r.started ? 'dépenses à venir comprises' : 'en attente de votre première saisie'}</em>`}</div>
+    <div class="fore"><span>Bilan prévu en fin de mois</span><strong class="${!r.started ? '' : r.planned < -0.004 ? 'minus' : 'plus'}">${r.started ? sign0(r.planned) : '–'}</strong>${S.delta ? `<em>${sign(S.delta)} avec la dernière saisie</em>` : `<em>${r.started ? 'dépenses à venir comprises' : 'en attente de votre première saisie'}</em>`}</div>
     <div class="flow"><div class="fbar" aria-hidden="true"><i class="a" style="width:${pc(r.real)}%"></i><i class="b" style="width:${pc(r.due)}%"></i>${over && r.rev > 0 ? `<u style="left:${pc(r.rev)}%"></u>` : ''}</div>
-    <dl><div><dt>Revenus</dt><dd>${eur0(r.rev)}</dd></div><div class="ka"><dt>Dépensé</dt><dd>${eur0(r.real)}</dd></div><div class="kb"><dt>À venir</dt><dd>${eur0(r.due)}</dd></div><div><dt>À ce jour</dt><dd>${r.started ? sign0(r.toDate) : '–'}</dd></div></dl></div>
+    <dl><div><dt>Revenus</dt><dd>${eur0(r.rev)}</dd></div><div class="ka"><dt>Dépensé</dt><dd>${eur0(r.real)}</dd></div><div class="kb"><dt>À venir</dt><dd>${eur0(r.due)}</dd></div><div><dt>À ce jour</dt><dd class="${!r.started ? '' : r.toDate < -0.004 ? 'minus' : 'plus'}">${r.started ? sign0(r.toDate) : '–'}</dd></div></dl></div>
     <button type="button" class="add" data-a="add">Ajouter</button></div></section>`;
   const rows = trier(visible(S.cfg.dep, m.dep), m).map(([id, c]) => {
     const d = m.dep?.[id] || {}, b = C.budget(m, id), real = C.n(d.r), rest = b - real, hint = d.lk && b !== C.n(d.b) ? `Budget porté à ${eur0(b)} avec ${S.cfg.rev[d.lk]?.l || 'les remboursements'}` : '';
@@ -625,7 +632,7 @@ function vAnnee() {
   const adj = sum(x => C.n(x.m.adj?.v));
   const gap = own - real;
   return `<section>${yearBar()}</section>` + offer() + (run.length ? `
-  <section class="keys"><div class="slab">Revenus moins dépenses en ${S.y}<strong>${sign(gap)}</strong><p>${run.length} mois renseigné${run.length > 1 ? 's' : ''}, hors reports et virements d’épargne.</p></div>
+  <section class="keys"><div class="slab">Revenus moins dépenses en ${S.y}<strong class="${gap < 0 ? 'minus' : 'plus'}">${sign(gap)}</strong><p>${run.length} mois renseigné${run.length > 1 ? 's' : ''}, hors reports et virements d’épargne.</p></div>
   <dl class="nums"><div><dt>Revenus</dt><dd>${eur0(own)}</dd><small>${eur0(own / k)} par mois</small></div><div><dt>Dépenses</dt><dd>${eur0(real)}</dd><small>${eur0(real / k)} par mois</small></div>
   <div><dt>Budgets cumulés</dt><dd>${eur0(sum(x => x.bud))}</dd><small>${real > sum(x => x.bud) ? 'dépassés de ' + eur0(real - sum(x => x.bud)) : eur0(sum(x => x.bud) - real) + ' non consommés'}</small></div>
   <div><dt>Écart moyen par mois</dt><dd class="${tone(gap)}">${sign0(gap / k)}</dd><small>revenus moins dépenses</small></div></dl></section>
