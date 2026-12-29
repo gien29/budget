@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-3KrL9KZTEKtrd/HnjTh9ttLE9n0NabA842P5NoI2SGM=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-5wyQNqOiEwVphtgMfsQfyN2MaRDVLh7dBk+3Oj7gjww='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-3KrL9KZTEKtrd/HnjTh9ttLE9n0NabA842P5NoI2SGM=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-wRYGb7kMAlGvtxaaJP7nkMl0LFM7wiJl95sG1U1Sy0A='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -209,14 +209,39 @@ nav[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.cam circle{transition:none}}
 .shut header,.shut #app{display:none}.shut{padding-bottom:0}#banner{position:sticky;top:0;z-index:5;background:#ffd9a0;color:#2b1a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}#banner button{background:#2b1a00;color:#fff;border-color:#2b1a00}
 #sdlg{width:min(560px,calc(100vw - 32px))}#sdlg p{margin:0}.gate input[type=file]{padding:9px}.gate input[type=file]::file-selector-button{font:inherit;margin-right:10px}
-</style><script>// Jour ou nuit : le choix est gardé sur l'appareil, sinon on suit son réglage. Placé en tête de page pour éviter un flash.
+</style><script>// Jour ou nuit selon le soleil. Placé en tête de page pour éviter un flash.
+// Le bouton change le mode jusqu'au prochain lever ou coucher, puis l'automatique reprend.
 (() => {
-  const R = document.documentElement, mq = matchMedia('(prefers-color-scheme:dark)');
-  let t = null; try { t = localStorage.getItem('budget.theme'); } catch {}
-  const now = () => R.dataset.theme || (mq.matches ? 'dark' : 'light');
-  if (t === 'dark' || t === 'light') R.dataset.theme = t;
-  window.jourNuit = () => { const n = now() === 'dark' ? 'light' : 'dark'; R.dataset.theme = n; try { localStorage.setItem('budget.theme', n); } catch {} return n; };
-  window.modeActuel = now;
+  const R = document.documentElement, KEY = 'budget.nuit', J = 864e5, rad = Math.PI / 180, sin = d => Math.sin(d * rad), cos = d => Math.cos(d * rad);
+  // Aucune position demandée : point moyen du fuseau horaire de l'appareil (centre de la France pour Paris).
+  let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+  const y = new Date().getFullYear(), hiver = Math.max(new Date(y, 0, 1).getTimezoneOffset(), new Date(y, 6, 1).getTimezoneOffset());
+  const [lat, lon] = zone === 'Europe/Paris' ? [46.6, 2.4] : [45, -hiver / 4];
+  // Lever et coucher du jour n, compté depuis le 1er janvier 2000 (formule usuelle, précise à quelques minutes).
+  function soleil(n) {
+    const d = n - lon / 360, a = (357.5291 + 0.98560028 * d) % 360, c = 1.9148 * sin(a) + 0.02 * sin(2 * a) + 0.0003 * sin(3 * a), l = (a + c + 282.9372) % 360;
+    const midi = d + 0.0053 * sin(a) - 0.0069 * sin(2 * l), dec = Math.asin(sin(l) * sin(23.4397)), h = Math.acos((sin(-0.833) - sin(lat) * Math.sin(dec)) / (cos(lat) * Math.cos(dec))) / rad / 360;
+    const ms = t => (t + 10957.5) * J; // jours depuis le 1er janvier 2000 à midi
+    return [[ms(midi - h), 'light'], [ms(midi + h), 'dark']];
+  }
+  function auto(at) {
+    const n = Math.round(at / J - 10957.5), ev = [n - 1, n, n + 1].flatMap(soleil), i = ev.findIndex(([t]) => t > at);
+    return { mode: ev[i - 1][1], fin: ev[i][0] };
+  }
+  const lu = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const ecrit = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} };
+  let main = lu(); try { localStorage.removeItem('budget.theme'); } catch {}
+  function regler() {
+    const at = Date.now(), a = auto(at);
+    if (main && !(main.fin > at && main.fin <= a.fin + 6e4 && /^(dark|light)$/.test(main.mode))) { main = null; ecrit(null); }
+    const m = main ? main.mode : a.mode;
+    if (R.dataset.theme !== m) { R.dataset.theme = m; dispatchEvent(new Event('journuit')); }
+  }
+  regler(); setInterval(regler, 3e4);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) regler(); }); addEventListener('pageshow', regler);
+  window.modeActuel = () => R.dataset.theme;
+  window.jourNuit = () => { const a = auto(Date.now()), m = R.dataset.theme === 'dark' ? 'light' : 'dark'; main = m === a.mode ? null : { mode: m, fin: a.fin }; ecrit(main); regler(); return m; };
+  window.prochainSoleil = () => { const a = auto(Date.now()); return { mode: a.mode === 'dark' ? 'light' : 'dark', heure: new Date(a.fin).toLocaleTimeString('fr-FR', { hour: 'numeric', minute: '2-digit' }).replace(':', ' h ') }; };
 })();
 </script></head>
 <body class="shut"><div id="banner" role="status" hidden></div>
@@ -615,8 +640,8 @@ function status(t, err) {
   m.addEventListener('click', e => { if (e.target.closest('button')) show(false); });
   addEventListener('pointerdown', e => { if (!m.hidden && !e.target.closest('.set')) show(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { show(false); g.focus(); } });
-  const label = () => { const l = modeActuel() === 'dark' ? 'Passer en mode jour' : 'Passer en mode nuit'; $('theme').setAttribute('aria-label', l); $('theme').title = l; };
-  $('theme').onclick = () => { jourNuit(); label(); }; label(); g.title = 'Réglages';
+  const label = () => { const s = prochainSoleil(), l = (modeActuel() === 'dark' ? 'Passer en mode jour' : 'Passer en mode nuit'); $('theme').setAttribute('aria-label', l); $('theme').title = `${l}\nAutomatique : ${s.mode === 'dark' ? 'nuit au coucher' : 'jour au lever'} du soleil, vers ${s.heure}`; };
+  $('theme').onclick = () => { jourNuit(); label(); }; $('theme').onpointerenter = label; addEventListener('journuit', label); label(); g.title = 'Réglages';
 }
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = isObj(b[k]) ? merge(isObj(o[k]) ? o[k] : {}, b[k]) : b[k]; return o; };
