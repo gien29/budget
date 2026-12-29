@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-tV2+QaTVsJG+Az+ejicdWny/2jOlM/+r+wPu+ntwQ/Q=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-49hKis+rdD46yHrs580G2L4DVd1OSDIkBigli6Ap/Vs='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-tV2+QaTVsJG+Az+ejicdWny/2jOlM/+r+wPu+ntwQ/Q=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-6XY5/6KfoeIuQz6seZ4ti8Ui8mzpTCVSlZW9zi48gBA='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -35,7 +35,7 @@ main{display:grid;gap:20px;padding-bottom:64px}main>:first-child:not(.band){marg
 .mname{flex:1;padding:0 4px;font-size:18px;font-weight:650;white-space:nowrap}.mname span{font-weight:450;color:var(--dim)}
 .fore{display:grid;line-height:1.2}.fore span,.fore em{font-size:14px;color:var(--dim);font-style:normal;white-space:nowrap}.fore strong{font-size:44px;font-weight:650;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .fbar{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--on) 18%,transparent);overflow:hidden;display:flex}.fbar i{display:block;height:100%}.fbar .a{background:var(--on)}.fbar .b{background:color-mix(in srgb,var(--on) 55%,transparent)}.fbar u{position:absolute;top:0;bottom:0;width:3px;background:#ff8f6b}
-.flow dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 0}.flow dt{font-size:14px;color:var(--dim);white-space:nowrap}.flow dd{margin:0;font-size:17px;font-weight:600;white-space:nowrap}
+.flow dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(max-content,1fr);gap:12px;margin:10px 0 0}.flow dt{font-size:14px;color:var(--dim);white-space:nowrap}.flow dd{margin:0;font-size:17px;font-weight:600;white-space:nowrap}
 .ka dt::before,.kb dt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--on);margin-right:6px}.kb dt::before{background:color-mix(in srgb,var(--on) 55%,transparent)}
 button.add{background:var(--addbg);color:var(--addfg);border-color:var(--addbg)}button.add:hover:not(:disabled){background:color-mix(in srgb,var(--addbg) 86%,var(--deep))}
 /* saisie : une seule grille par bloc, chiffres calés à droite sur la même ligne */
@@ -117,13 +117,13 @@ header .in{min-height:48px}h1{font-size:16px}.tools .btn,.tools button{padding:0
 nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,auto)}nav a{height:56px;padding:0 2px;font-size:13px}nav a[aria-current]{box-shadow:inset 0 3px 0 var(--act)}
 #toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 main{gap:12px}.duo{grid-template-columns:minmax(0,1fr)}.duo,.trio,.cols{gap:12px}.card,main>section:not(.band),.cols section{padding:16px}.card,main>section:not(.band,.keys){border-radius:var(--r)}
-.band .w{gap:6px 12px;padding-block:8px 12px;grid-template-columns:minmax(0,1fr) auto}.band:not(.tres) .mbar{grid-column:1}.band:not(.tres) .add{grid-column:2}.fore{grid-column:1/-1;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}.fore span{grid-column:1/-1}.fore strong{font-size:34px}.flow{grid-column:1/-1}
+.band .w{gap:6px 12px;padding-block:8px 12px;grid-template-columns:minmax(0,1fr) auto}.band:not(.tres) .mbar{grid-column:1}.band:not(.tres) .add{grid-column:2}.fore{grid-column:1/-1;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}.fore span{grid-column:1/-1}.fore em{white-space:normal}.fore strong{font-size:34px}.flow{grid-column:1/-1}
 .flow dl{gap:6px;margin-top:6px}.flow dt{font-size:13px}.flow dd{font-size:15px}.ka dt::before,.kb dt::before{width:7px;height:7px;margin-right:4px}
 .band.tres{position:static}.tres .w{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:18px}.verdict strong{font-size:36px}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gauges b{font-size:20px}.suite button{width:100%}
 .ebt{display:block}.dep{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"n v";gap:0 10px;padding-block:7px}.dep>.n{grid-area:n;padding:0}.dep>.re,.dep>.bu{grid-area:v}.deps:not(.eb) .dep>.bu,.deps.eb .dep>.re{display:none}.dep.th{padding-block:0}.rgs{columns:1}main>section.filters{padding:12px 16px}.filters input,.filters select{width:auto;flex:1 1 140px;height:44px;max-width:none}.filters>.seg{flex:1 1 100%}.seg button{flex:1;min-height:38px}.filters .end{flex:1 1 100%;margin:0}.deps.eb input.bu{background:var(--fill);color:var(--ink)}
 input{height:44px;font-size:16px}.ln{min-height:54px;grid-template-columns:minmax(0,1fr) 124px}.ln.th{min-height:30px}.tick{grid-template-columns:32px minmax(0,1fr) auto}.memo{grid-template-columns:minmax(0,1fr) 104px 32px}
 main>section.keys{grid-template-columns:minmax(0,1fr);padding:0}.slab strong{font-size:36px}.nums div{padding:12px 16px}.nums dd{font-size:19px}.nums small,.nums dt{font-size:13px}.chart{height:200px;gap:3px}.ax{gap:3px;font-size:13px}.ax span:nth-child(even){visibility:hidden}.bars div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bars .track{grid-column:1/-1;grid-row:2}th.name,td.name{min-width:118px}}
-@media(max-width:380px){.flow dl{grid-template-columns:repeat(4,auto)}.flow dt{font-size:12.5px}}
+@media(max-width:380px){.flow dl{grid-template-columns:repeat(3,auto)}.flow dt{font-size:12.5px}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:720px){.tri{height:40px}}
@@ -503,7 +503,7 @@ const tone = v => clean(v) < 0 ? 'neg' : 'pos';
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
 const now = new Date(), host = window.budgetHote || window.claude;
-const S = { cfg: null, years: {}, y: now.getFullYear(), mm: MM[now.getMonth()], view: 'mois', all: false, rv: 'mois', q: '', fc: '', fs: '', eb: false, delta: null };
+const S = { cfg: null, years: {}, y: now.getFullYear(), mm: MM[now.getMonth()], view: 'mois', all: false, rv: 'mois', q: '', fc: '', fs: '', eb: false };
 let skipped = false, db = null, ready = false, chain = Promise.resolve(), pending = 0, dead = false;
 const undo = [];
 const VIEWS = ['mois', 'tresorerie', 'annee', 'recurrents', 'postes'];
@@ -536,9 +536,8 @@ function save(doc, patch, keep = true) {
   if (!ready || dead) { status('Non enregistré : connexion absente', true); return; }
   const cur = local(doc);
   if (keep) { undo.push([doc, inverse(cur, patch)]); if (undo.length > 100) undo.shift(); }
-  const was = M(S.mm).planned, known = doc === 'config' || S.years[doc];
+  const known = doc === 'config' || S.years[doc];
   if (doc === 'config') S.cfg = merge(cur, patch); else S.years[doc] = merge(cur, patch);
-  const now1 = M(S.mm).planned; if (Math.abs(now1 - was) > 0.004) S.delta = now1 - was;
   if (!known) patch = { y: +doc, ...patch };
   const ref = db.doc(doc === 'config' ? 'config/main' : 'years/' + doc);
   pending++; status('Enregistrement…');
@@ -596,9 +595,9 @@ function vMois() {
   const top = Math.max(1, r.rev, r.proj), pc = v => Math.max(0, v) / top * 100, over = r.proj > r.rev;
   const band = `<section class="band"><div class="w">
     ${monthBar()}
-    <div class="fore"><span>Bilan prévu en fin de mois</span><strong class="${!r.started ? '' : r.planned < -0.004 ? 'minus' : 'plus'}">${r.started ? sign0(r.planned) : '–'}</strong>${S.delta ? `<em>${sign(S.delta)} avec la dernière saisie</em>` : `<em>${r.started ? 'dépenses à venir comprises' : 'en attente de votre première saisie'}</em>`}</div>
+    <div class="fore"><span>Bilan à ce jour</span><strong class="${!r.started ? '' : r.toDate < -0.004 ? 'minus' : 'plus'}">${r.started ? sign0(r.toDate) : '–'}</strong><em>${r.started ? `${sign0(r.planned)} si tous les budgets sont consommés` : 'en attente de votre première saisie'}</em></div>
     <div class="flow"><div class="fbar" aria-hidden="true"><i class="a" style="width:${pc(r.real)}%"></i><i class="b" style="width:${pc(r.due)}%"></i>${over && r.rev > 0 ? `<u style="left:${pc(r.rev)}%"></u>` : ''}</div>
-    <dl><div><dt>Revenus</dt><dd>${eur0(r.rev)}</dd></div><div class="ka"><dt>Dépensé</dt><dd>${eur0(r.real)}</dd></div><div class="kb"><dt>À venir</dt><dd>${eur0(r.due)}</dd></div><div><dt>À ce jour</dt><dd class="${!r.started ? '' : r.toDate < -0.004 ? 'minus' : 'plus'}">${r.started ? sign0(r.toDate) : '–'}</dd></div></dl></div>
+    <dl><div><dt>Revenus</dt><dd>${eur0(r.rev)}</dd></div><div class="ka"><dt>Dépensé</dt><dd>${eur0(r.real)}</dd></div><div class="kb"><dt>Budgets restants</dt><dd>${eur0(r.due)}</dd></div></dl></div>
     <button type="button" class="add" data-a="add">Ajouter</button></div></section>`;
   const rows = trier(visible(S.cfg.dep, m.dep), m).map(([id, c]) => {
     const d = m.dep?.[id] || {}, b = C.budget(m, id), real = C.n(d.r), rest = b - real, hint = d.lk && b !== C.n(d.b) ? `Budget porté à ${eur0(b)} avec ${S.cfg.rev[d.lk]?.l || 'les remboursements'}` : '';
@@ -824,13 +823,13 @@ const catSel = v => `<label>Poste<select name="c" id="d-c">${C.sorted(S.cfg.dep)
 const nameF = (v = '', l = 'Nom') => `<label>${l}<input name="l" id="d-l" required value="${esc(v)}"></label>`;
 
 const acts = {
-  year: d => { S.y += +d.d; S.delta = null; },
-  month: d => { S.mm = d.m; S.delta = null; },
-  step: d => { [S.y, S.mm] = d.d < 0 ? C.prev(S.y, S.mm) : C.next(S.y, S.mm); S.delta = null; },
+  year: d => { S.y += +d.d; },
+  month: d => { S.mm = d.m; },
+  step: d => { [S.y, S.mm] = d.d < 0 ? C.prev(S.y, S.mm) : C.next(S.y, S.mm); },
   pick() {
     const d = $('dlg');
     d.innerHTML = `<form method="dialog"><h2>Choisir un mois de ${S.y}</h2><div class="pick">${MM.map((k, i) => { const x = M(k); return `<button value="${k}" ${k === S.mm ? 'aria-current="true"' : ''}><b>${cap(LONG[i])}</b><span>${x.started ? sign0(x.toDate) : '–'}</span></button>`; }).join('')}</div><div class="act"><button value="">Fermer</button></div></form>`;
-    d.onclose = () => { if (d.returnValue) { S.mm = d.returnValue; S.delta = null; render(); } d.onclose = null; }; d.returnValue = ''; d.showModal();
+    d.onclose = () => { if (d.returnValue) { S.mm = d.returnValue; render(); } d.onclose = null; }; d.returnValue = ''; d.showModal();
   },
   eb: () => { S.eb = !S.eb; },
   tri: d => {
@@ -864,12 +863,12 @@ const acts = {
     });
     const maj = () => { $('d-lib').hidden = !!$('d-k').value; }; $('d-k').onchange = maj; maj(); $($('d-k').value ? 'd-k' : 'd-l').focus();
   },
-  nextm() { [S.y, S.mm] = C.next(S.y, S.mm); S.delta = null; location.hash = 'mois'; scrollTo(0, 0); },
+  nextm() { [S.y, S.mm] = C.next(S.y, S.mm); location.hash = 'mois'; scrollTo(0, 0); },
   rv: d => { S.rv = d.v; },
   fs: d => { S.fs = d.v; },
   rok: d => { save(String(S.y), { recOk: { [d.id]: { [d.m]: okRec(d.id, d.m) ? null : true } } }); },
   rokall() { const l = recMonth().filter(([id]) => !okRec(id, S.mm)); save(String(S.y), { recOk: Object.fromEntries(l.map(([id]) => [id, { [S.mm]: true }])) }); toast(`${l.length} récurrents cochés.`, 'Annuler', back); },
-  open: d => { S.mm = d.m; S.delta = null; location.hash = 'mois'; scrollTo(0, 0); },
+  open: d => { S.mm = d.m; location.hash = 'mois'; scrollTo(0, 0); },
   all: () => { S.all = !S.all; },
   copybud() {
     const [py, pm] = C.prev(S.y, S.mm), src = C.get(S.years, py, pm).dep || {}, cur = C.get(S.years, S.y, S.mm).dep || {};
