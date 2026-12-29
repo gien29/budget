@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-CEZ0E3dosjhcmR/us4SeEVx/fXUttDkA3qxc7pdFEfw=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-G434+Ou/i7AFCh+uqt7rBT0btX8AbbfJlFXi42N/nuU='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-CEZ0E3dosjhcmR/us4SeEVx/fXUttDkA3qxc7pdFEfw=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-POWCtG/Nz7RtqpkMOPmiXkefNGiQzgZFfw7F3xxEDA0='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -181,6 +181,7 @@ input::placeholder{color:var(--soft);opacity:.75}.vide{margin-top:24px}
 .but{border-top:1px solid var(--ink);padding-top:14px}.but .ct{margin:0}.but .ct span{color:var(--soft);font-size:14px}.but .bar{max-width:none}.but .note{margin-bottom:0}
 .duop .ln{grid-template-columns:minmax(0,1fr) auto}.duop .ln .num{padding-right:0}
 .pa{background:var(--gauge)}.pb{background:color-mix(in srgb,var(--gauge) 48%,var(--card))}
+.int{border-top:1px solid var(--line);margin-top:14px}.int button{text-align:left;white-space:normal}
 .gr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin-top:22px}.gy{position:relative;height:300px;width:44px;font-size:13px;color:var(--soft)}.gy span{position:absolute;right:0;transform:translateY(50%);white-space:nowrap;line-height:1}
 .gp{position:relative}.gl{position:absolute;inset:0 0 auto;height:300px;border-left:1px solid var(--ink)}.gl i{position:absolute;left:-5px;right:0;border-top:1px solid var(--line)}
 .chart.plc{position:relative;height:300px;margin:0;gap:0;border-bottom:1px solid var(--ink)}.plc button{flex-direction:column;justify-content:flex-end;align-items:center;gap:0}.plc i{flex:none!important;width:min(26px,76%)}:root .chart.plc i.pa{border-radius:0;border-top:2px solid var(--card)}:root .chart.plc i.pb{border-radius:6px 6px 0 0}
@@ -852,7 +853,7 @@ function vPlac() {
     return `<div class="rl"><div class="n"><button type="button" class="txt" data-a="penv" data-id="${id}">${esc(c.l)}</button><small>${e.at !== d ? (e.at ? 'valeur du ' + dl(e.at, e.at.slice(0, 4) !== d.slice(0, 4)) : 'pas encore de valeur') : clean(df) ? sign(df) : 'inchangé'}</small></div>${c.k === 'livret' ? field(id, c, 'i', 'Intérêts cumulés, ' + c.l) : '<span></span>'}${field(id, c, 'v', c.l)}</div>`; };
   const grp = (g, t, v) => `<div class="rl th2"><div class="n">${t}</div><div class="num">${g === 'res' ? 'Intérêts' : ''}</div><div class="num">${f2.format(v)}</div></div>${envs.filter(([, c]) => c.g === g).map(row).join('')}`;
   const releve = `<section class="card"><div class="ct"><h2>Relevé du ${dl(d, false)}</h2><button type="button" class="txt" data-a="paddenv">Ajouter un support</button></div>${grp('res', 'Réserve et projets', T.res)}<div class="esp"></div>${grp('long', 'Long terme', T.long)}
-    <p class="note">En gris : dernière valeur connue, reprise tant que la case est vide.</p></section>`;
+    <p class="note">En gris : dernière valeur connue, reprise tant que la case est vide.</p>${interets(d, T)}</section>`;
 
   /* cagnottes */
   const G = Plac.cagnottes(p, T.cash, today);
@@ -871,6 +872,14 @@ function vPlac() {
   if (S.view === 'rendement') return band + perf + versements(p, Y, envs);
   if (S.view === 'titres') return band + `<div class="w duop">${lignes(p, d, T)}${credit(p, today)}</div>`;
   return band + `<div class="w duop">${releve}${cag}</div>` + chart;
+}
+
+// Au relevé du 1er janvier, les intérêts de l'année écoulée passent en revenus de janvier ; les compteurs repartent ensuite de zéro.
+const intTot = T => Math.round(C.sorted(S.plac.env).filter(([, c]) => c.k === 'livret').reduce((s, [id]) => s + T.e[id].i, 0) * 100) / 100;
+function interets(d, T) {
+  if (d.slice(5) !== '01-01' || d < '2027' || !(intTot(T) > 0)) return '';
+  const Y = d.slice(0, 4), fait = S.years[Y]?.m?.['01']?.revx?.intlivrets;
+  return `<div class="int"><p class="note">Saisissez les soldes sans les intérêts de ${Y - 1}, et ces intérêts à part. Ils repartent de zéro au relevé suivant.</p>${fait ? `<p class="note"><b>${eur(fait.v)} d’intérêts comptés dans les revenus de janvier ${Y}.</b></p>` : `<button type="button" class="txt" data-a="pint">Compter les ${eur(intTot(T))} d’intérêts dans les revenus de janvier</button>`}</div>`;
 }
 
 function lignes(p, d, T) {
@@ -910,6 +919,15 @@ const placActs = {
     ask('Nouveau relevé', `<label>Date<input type="date" name="d" id="d-d" required value="${v}" max="${t}"></label><p class="note">Le 1er ou le 16, selon votre habitude. Un relevé déjà existant s’ouvre pour être complété.</p>`, f => {
       if (!/^20\d\d-\d\d-\d\d$/.test(f.d) || f.d > t) return false;
       S.rd = f.d; if (!S.plac.rel?.[f.d]) save('plac', { rel: { [f.d]: {} } }); render();
+    });
+  },
+  pint() {
+    const Y = S.rd.slice(0, 4), v = intTot(Plac.total(S.plac, S.rd)), t = String(v).replace('.', ',');
+    ask(`Intérêts ${Y - 1} des livrets`, `<label>Montant<input name="v" id="d-v" inputmode="decimal" autocomplete="off" required value="${t}"></label><label class="ckl"><input type="checkbox" name="ep" checked>Laissés sur les livrets</label><p class="note" id="d-n">Le revenu s’ajoute à janvier ${Y}. S’il reste sur les livrets, il compte aussi en « Mis en épargne » et le bilan du mois ne change pas. Décochez si vous le virez sur le compte courant.</p>`, f => {
+      const x = f.v.trim() === t ? v : C.parse(f.v); if (!(x > 0)) { $('d-n').textContent = 'Ce montant n’est pas lisible.'; return false; }
+      const o = C.n(S.years[Y]?.m?.['01']?.epOut?.v);
+      save(Y, { m: { '01': { revx: { intlivrets: { l: `Intérêts ${Y - 1} des livrets`, v: x, x: null } }, ...(f.ep ? { epOut: { v: Math.round((o + x) * 100) / 100, x: null } } : {}) } } });
+      toast(`Intérêts ajoutés aux revenus de janvier ${Y}.`, 'Annuler', back);
     });
   },
   penv(d) {
