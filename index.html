@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-CEZ0E3dosjhcmR/us4SeEVx/fXUttDkA3qxc7pdFEfw=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-2e6Nxs7UPNCkBZ1pEtmQQTFDnhkdwDLVNaKPwbAHQik='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-CEZ0E3dosjhcmR/us4SeEVx/fXUttDkA3qxc7pdFEfw=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-5wyQNqOiEwVphtgMfsQfyN2MaRDVLh7dBk+3Oj7gjww='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -58,11 +58,11 @@ button.ck{width:32px;min-height:32px;height:32px;padding:0;display:grid;place-it
 
 @media(min-width:721px){.duo .dep:not(.th),.duo .ln:not(.th,.memo){min-height:54px}}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:901px) and (max-width:1240px){.duo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.memos{grid-column:1/-1}}
+@media(min-width:901px) and (max-width:1240px){.duo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.cote{grid-column:1/-1}}
 /* totaux des dépenses et des revenus sur la même ligne : les deux blocs partagent trois rangées (lignes, total, action) */
 .fin .ln:first-child{border-top-color:var(--ink)}
-@media(min-width:901px){.duo{row-gap:0;grid-template-rows:1fr auto auto}.deps,.revs{grid-row:1/span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}.revs .corps{display:flex;flex-direction:column}.revs .fin{margin-top:auto}.memos{grid-row:1/span 3}}
-@media(min-width:901px) and (max-width:1240px){.memos{grid-row:4;margin-top:20px}}
+@media(min-width:901px){.duo{row-gap:0;grid-template-rows:1fr auto auto}.deps,.revs{grid-row:1/span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}.revs .corps{display:flex;flex-direction:column}.revs .fin{margin-top:auto}.cote{grid-row:1/span 3}}
+@media(min-width:901px) and (max-width:1240px){.cote{grid-row:4;margin-top:20px}.duo .cote{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .memos{align-self:start}
 /* récurrents : coché = passé, en vert */
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}main>section.filters{padding:12px 24px}.filters input{width:220px;height:40px}.filters select,.filters>button{min-height:40px;padding:0 12px}.filters select{max-width:220px}.filters .end{margin-left:auto}
@@ -193,6 +193,20 @@ h1{display:flex;gap:8px}#lb,#lp{opacity:.38;transition:opacity .15s}#lb[aria-cur
 @media(max-width:900px){.duop{grid-template-columns:minmax(0,1fr)}}
 nav[hidden]{display:none!important}
 @media(max-width:720px){.duop{gap:12px}.rl{grid-template-columns:minmax(0,1fr) 88px 112px;gap:0 6px}.ps{grid-template-columns:minmax(0,1fr) 96px 80px}.pv .name{min-width:130px}.gr{column-gap:6px}.gy{width:38px;font-size:12px}.gy,.gl,.chart.plc{height:240px}.gx{font-size:12px}.gx:has(span:nth-child(7)) span:nth-child(even){font-size:0}nav#np{grid-template-columns:repeat(3,auto)}:root .mbar .auj{min-height:32px}:root .plb .mname{font-size:16px;letter-spacing:-.01em;padding:0}:root .mbar .auj:disabled{display:none}h1{gap:2px}.plb .add{padding:0 14px}.plb .add span{display:none}}
+
+/* camembert du mois */
+.cote{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start;align-items:start}@media(max-width:720px){.cote{gap:12px}}
+.camb{--k0:light-dark(#9aa0ae,#6b7284);display:grid;gap:14px;justify-items:center}
+.camb.c-dep,.cam.c-dep{--k1:light-dark(#1d3075,#dfe6ff);--k2:light-dark(#3d529a,#a9baf0);--k3:light-dark(#5f74b6,#7f96e0);--k4:light-dark(#8395cc,#5c75c8);--k5:light-dark(#a5b3dd,#435aa3)}
+.camb.c-rev,.cam.c-rev{--k1:light-dark(#0b4f3c,#d3f3e6);--k2:light-dark(#22745b,#8fd4ba);--k3:light-dark(#459074,#56b594);--k4:light-dark(#66a78f,#37906f);--k5:light-dark(#8abfa9,#286f56)}
+.camb .seg{width:100%}.camb .seg button{flex:1}
+.cr{position:relative;width:min(100%,216px);aspect-ratio:1}.cam{display:block;width:100%;height:100%}.cam circle{fill:none;stroke-width:15;transition:opacity .15s}.cam [data-a]{cursor:pointer}.cam .vide{stroke:var(--line)}.cam .off{opacity:.25}.cam circle:hover{opacity:.8}
+.cam .k0{stroke:var(--k0)}.cam .k1{stroke:var(--k1)}.cam .k2{stroke:var(--k2)}.cam .k3{stroke:var(--k3)}.cam .k4{stroke:var(--k4)}.cam .k5{stroke:var(--k5)}
+.cm{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none;line-height:1.2;padding:0 17%}.cm span,.cm small{font-size:14px;color:var(--soft)}.cm strong{font-size:27px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.cls{width:100%;display:grid}.cl{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:36px;padding:0 6px;font-size:15px;text-align:left;border:0;background:none;color:var(--ink);border-radius:12px}button.cl:hover:not(:disabled){background:var(--fill)}.cl.off{opacity:.5}.cl i{width:11px;height:11px;border-radius:50%}.cl span{line-height:1.2}.cl b{font-weight:650;white-space:nowrap;min-width:54px;text-align:right}.cl.sub{font-size:14px;color:var(--soft);min-height:28px}
+.cl .k0{background:var(--k0)}.cl .k1{background:var(--k1)}.cl .k2{background:var(--k2)}.cl .k3{background:var(--k3)}.cl .k4{background:var(--k4)}.cl .k5{background:var(--k5)}
+@media(max-width:720px){.cl{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.cam circle{transition:none}}
 .shut header,.shut #app{display:none}.shut{padding-bottom:0}#banner{position:sticky;top:0;z-index:5;background:#ffd9a0;color:#2b1a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:600}#banner button{background:#2b1a00;color:#fff;border-color:#2b1a00}
 #sdlg{width:min(560px,calc(100vw - 32px))}#sdlg p{margin:0}.gate input[type=file]{padding:9px}.gate input[type=file]::file-selector-button{font:inherit;margin-right:10px}
 </style><script>// Jour ou nuit : le choix est gardé sur l'appareil, sinon on suit son réglage. Placé en tête de page pour éviter un flash.
@@ -650,6 +664,30 @@ const M = mm => C.month(S.years, S.cfg, S.y, mm);
 const hasBudgets = y => MM.some(mm => Object.keys(C.get(S.years, y, mm).dep || {}).length);
 const visible = (list, vals) => C.sorted(list).filter(([id, c]) => !(c.old || c.off) || C.n(vals?.[id]?.v ?? vals?.[id]?.r) || C.n(vals?.[id]?.b));
 
+// Camembert du mois : dépenses ou revenus directs, cinq premiers postes puis « Autres », total au centre.
+const CAM_MAX = 5;
+function camParts(r, kind) {
+  const m = r.m, all = kind === 'dep'
+    ? [...C.sorted(S.cfg.dep).map(([id, c]) => ({ id, l: c.l, v: C.n(m.dep?.[id]?.r) })), { id: 'adj', l: 'Non ventilé', v: C.n(m.adj?.v) }]
+    : [...C.sorted(S.cfg.rev).map(([id, c]) => ({ id, l: c.l, v: C.n(m.rev?.[id]?.v) })), ...C.live(m.revx).map(([id, c]) => ({ id, l: c.l, v: C.n(c.v) }))];
+  const list = all.filter(p => p.v > 0.004).sort((a, b) => b.v - a.v), base = list.reduce((s, p) => s + p.v, 0), top = list.length > CAM_MAX + 1 ? list.slice(0, CAM_MAX) : list, rest = list.slice(top.length);
+  const parts = top.map((p, i) => ({ ...p, k: i < CAM_MAX ? i + 1 : 0 }));
+  if (rest.length) parts.push({ id: '_', l: `Autres (${rest.length})`, v: rest.reduce((s, p) => s + p.v, 0), k: 0, rest });
+  return { parts, base, total: kind === 'dep' ? r.real : r.own };
+}
+const camPc = (v, base) => { const p = v / base * 100; return p > 0 && p < 1 ? '< 1 %' : Math.round(p) + ' %'; };
+function camRing(kind, d, sel) {
+  let at = 0; const gap = d.parts.length > 1 ? 0.7 : 0;
+  const arcs = d.parts.map(p => { const w = p.v / d.base * 100, a = at; at += w; return `<circle class="k${p.k} ${sel && sel !== p.id ? 'off' : ''}" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${Math.max(0.4, w - gap).toFixed(3)} 100" stroke-dashoffset="${(-a - gap / 2).toFixed(3)}" data-a="cams" data-k="${kind}" data-id="${esc(p.id)}" data-tip="${esc(p.l)}\n${eur(p.v)}, ${camPc(p.v, d.base)}"/>`; }).join('');
+  return `<svg class="cam c-${kind}" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-90 60 60)">${arcs || '<circle class="vide" cx="60" cy="60" r="50"/>'}</g></svg>`;
+}
+function camembert(r) {
+  const kind = S.ck || 'dep', d = camParts(r, kind), sel = d.parts.find(p => p.id === S.cs), T = { dep: 'Dépenses', rev: 'Revenus' };
+  const list = d.parts.map(p => `<button type="button" class="cl ${sel && sel !== p ? 'off' : ''}" data-a="cams" data-k="${kind}" data-id="${esc(p.id)}" aria-pressed="${sel === p}"><i class="k${p.k}"></i><span>${esc(p.l)}</span><b>${eur0(p.v)}</b></button>${p.rest && sel === p ? p.rest.map(q => `<div class="cl sub"><i></i><span>${esc(q.l)}</span><b>${eur0(q.v)}</b></div>`).join('') : ''}`).join('');
+  const seg = `<div class="seg">${['dep', 'rev'].map(k => `<button type="button" data-a="camk" data-k="${k}" aria-pressed="${k === kind}">${T[k]}</button>`).join('')}</div>`;
+  const mid = (x, s) => `<div class="cm"><span>${s ? esc(s.l) : 'Total'}</span><strong>${eur0(s ? s.v : x.total)}</strong>${s ? `<small>${camPc(s.v, x.base)}</small>` : ''}</div>`;
+  return `<section class="card camb c-${kind}"><h2 class="sr">Répartition du mois</h2>${seg}<div class="cr">${camRing(kind, d, sel?.id)}${mid(d, sel)}</div><div class="cls">${list || `<p class="note">${kind === 'dep' ? 'Aucune dépense saisie pour ce mois.' : 'Aucun revenu saisi pour ce mois.'}</p>`}</div></section>`;
+}
 const sign0 = v => (Math.round(v) > 0 ? '+' : '') + eur0(v);
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 const monthBar = () => `<div class="mbar"><button type="button" class="ic" data-a="step" data-d="-1" aria-label="Mois précédent">‹</button><button type="button" class="mname" data-a="pick">${cap(LONG[+S.mm - 1])} <span>${S.y}</span></button><button type="button" class="ic" data-a="step" data-d="1" aria-label="Mois suivant">›</button>${aujBtn('auj', S.y === ceMois()[0] && S.mm === ceMois()[1])}</div>`;
@@ -704,7 +742,7 @@ function vMois() {
   <div class="fin">${line('Report du mois précédent', inp(y, base + 'carry.v', base + 'carry.x', carryCell, 'Report du mois précédent'), cHint)}${C.n(m.epIn?.v) ? line('Repris sur l’épargne', cell('epIn', m.epIn, 'Repris sur l’épargne')) : ''}${C.n(m.epOut?.v) ? line('Mis en épargne', cell('epOut', m.epOut, 'Mis en épargne'), '<small>retiré du total</small>') : ''}</div></div>
   <div class="ln tot gen"><div class="n">Total général</div><div class="num">${f2.format(clean(r.rev))}</div></div>
   </section>
-  <section class="card memos"><div class="ct"><h2>À prévoir</h2><button type="button" class="txt" data-a="addmemo">Ajouter une ligne</button></div><p class="note">${memo ? 'Pense-bête, sans effet sur les totaux.' : 'Notez ici une dépense à ne pas oublier. Sans effet sur les totaux.'}</p>${memo}</section></div>`;
+  <div class="cote">${camembert(r)}<section class="card memos"><div class="ct"><h2>À prévoir</h2><button type="button" class="txt" data-a="addmemo">Ajouter une ligne</button></div><p class="note">${memo ? 'Pense-bête, sans effet sur les totaux.' : 'Notez ici une dépense à ne pas oublier. Sans effet sur les totaux.'}</p>${memo}</section></div></div>`;
 }
 
 // Écart toléré, en euros, entre le solde Tréso et le bilan à ce jour : les petits écarts sont normaux.
@@ -1110,6 +1148,8 @@ const acts = {
     });
     const maj = () => { $('d-lib').hidden = !!$('d-k').value; }; $('d-k').onchange = maj; maj(); $($('d-k').value ? 'd-k' : 'd-l').focus();
   },
+  camk: d => { S.ck = d.k; S.cs = null; },
+  cams: d => { S.cs = S.cs === d.id && (S.ck || 'dep') === d.k ? null : d.id; S.ck = d.k; },
   nextm() { [S.y, S.mm] = C.next(S.y, S.mm); location.hash = 'mois'; scrollTo(0, 0); },
   rv: d => { S.rv = d.v; },
   fs: d => { S.fs = d.v; },
