@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-CEZ0E3dosjhcmR/us4SeEVx/fXUttDkA3qxc7pdFEfw=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-5wyQNqOiEwVphtgMfsQfyN2MaRDVLh7dBk+3Oj7gjww='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-3KrL9KZTEKtrd/HnjTh9ttLE9n0NabA842P5NoI2SGM=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-5wyQNqOiEwVphtgMfsQfyN2MaRDVLh7dBk+3Oj7gjww='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -426,7 +426,7 @@ const Calc = (() => {
   const live = o => Object.entries(o || {}).filter(([, v]) => v);
   const sorted = o => live(o).sort((a, b) => n(a[1].o) - n(b[1].o));
 
-  // Lit "1 234,56" ou un calcul "1023,48+1608,48*2". Rend null si vide, undefined si illisible.
+  // Lit "1 234,56" ou un calcul "10,50+20,25*2". Rend null si vide, undefined si illisible.
   function parse(txt) {
     let s = String(txt).replace(/[\s\u00a0\u202f€]/g, '').replace(/,/g, '.').replace(/^=/, '').replace(/−/g, '-');
     if (!s) return null;
