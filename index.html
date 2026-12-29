@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-tV2+QaTVsJG+Az+ejicdWny/2jOlM/+r+wPu+ntwQ/Q=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-6XY5/6KfoeIuQz6seZ4ti8Ui8mzpTCVSlZW9zi48gBA='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-irXo7Bg/GLC0cmLilim5Xg+WWChwfJJtfPyJv/WJXdk=' 'sha256-X68raxIYEp10ToZ6Jn71hy11jDYZqQwnfPkhqhHTPaA=' 'sha256-tV2+QaTVsJG+Az+ejicdWny/2jOlM/+r+wPu+ntwQ/Q=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-Gt242GxyofcP8UYjnybsT1uDv9zRg5AaNcMTqAwVzdY='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>Budget du foyer</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -82,6 +82,8 @@ button.ck{width:32px;min-height:32px;height:32px;padding:0;display:grid;place-it
 .tres .w{grid-template-columns:auto minmax(0,1fr) auto;gap:14px 36px}.verdict span{display:block;color:var(--dim);font-size:14px}.verdict strong{font-size:44px;font-weight:650;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gauges{display:flex;gap:40px}.gauges span{display:block;color:var(--dim);font-size:14px}.gauges b{font-size:24px;font-weight:700;white-space:nowrap}.bas{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid var(--line);color:var(--bad);font-weight:650}
 .trio .card{display:flex;flex-direction:column}.trio .tot{margin-top:auto}.trio .note{margin:10px 0 0}main>section.suite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.suite p{margin:0}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px}.ctl .dit{flex:1 1 320px}.ctl p{margin:4px 0 0;color:var(--soft)}.ctl p b{color:var(--ink);margin-right:4px}.ctl dl{display:flex;gap:12px 36px;margin:0}.ctl dt{font-size:14px;color:var(--soft);white-space:nowrap}.ctl dd{margin:0;font-size:19px;font-weight:700;white-space:nowrap}
+.ctl.bon :is(p b,.ec){color:var(--good)}.ctl.aver :is(p b,.ec){color:var(--bad)}
 /* année, récurrents, postes */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .year{display:flex;align-items:center;gap:4px;margin-left:-12px}.year b{font-size:26px;font-weight:650}.year .ic{border:0;background:none}
@@ -119,7 +121,7 @@ nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1p
 main{gap:12px}.duo{grid-template-columns:minmax(0,1fr)}.duo,.trio,.cols{gap:12px}.card,main>section:not(.band),.cols section{padding:16px}.card,main>section:not(.band,.keys){border-radius:var(--r)}
 .band .w{gap:6px 12px;padding-block:8px 12px;grid-template-columns:minmax(0,1fr) auto}.band:not(.tres) .mbar{grid-column:1}.band:not(.tres) .add{grid-column:2}.fore{grid-column:1/-1;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}.fore span{grid-column:1/-1}.fore em{white-space:normal}.fore strong{font-size:34px}.flow{grid-column:1/-1}
 .flow dl{gap:6px;margin-top:6px}.flow dt{font-size:13px}.flow dd{font-size:15px}.ka dt::before,.kb dt::before{width:7px;height:7px;margin-right:4px}
-.band.tres{position:static}.tres .w{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:18px}.verdict strong{font-size:36px}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gauges b{font-size:20px}.suite button{width:100%}
+.band.tres{position:static}.tres .w{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:18px}.verdict strong{font-size:36px}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gauges b{font-size:20px}.suite button{width:100%}.ctl .dit{flex-basis:100%}.ctl dl{flex:1;justify-content:space-between;gap:12px}
 .ebt{display:block}.dep{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"n v";gap:0 10px;padding-block:7px}.dep>.n{grid-area:n;padding:0}.dep>.re,.dep>.bu{grid-area:v}.deps:not(.eb) .dep>.bu,.deps.eb .dep>.re{display:none}.dep.th{padding-block:0}.rgs{columns:1}main>section.filters{padding:12px 16px}.filters input,.filters select{width:auto;flex:1 1 140px;height:44px;max-width:none}.filters>.seg{flex:1 1 100%}.seg button{flex:1;min-height:38px}.filters .end{flex:1 1 100%;margin:0}.deps.eb input.bu{background:var(--fill);color:var(--ink)}
 input{height:44px;font-size:16px}.ln{min-height:54px;grid-template-columns:minmax(0,1fr) 124px}.ln.th{min-height:30px}.tick{grid-template-columns:32px minmax(0,1fr) auto}.memo{grid-template-columns:minmax(0,1fr) 104px 32px}
 main>section.keys{grid-template-columns:minmax(0,1fr);padding:0}.slab strong{font-size:36px}.nums div{padding:12px 16px}.nums dd{font-size:19px}.nums small,.nums dt{font-size:13px}.chart{height:200px;gap:3px}.ax{gap:3px;font-size:13px}.ax span:nth-child(even){visibility:hidden}.bars div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bars .track{grid-column:1/-1;grid-row:2}th.name,td.name{min-width:118px}}
@@ -626,6 +628,8 @@ function vMois() {
   <section class="card memos"><div class="ct"><h2>À prévoir</h2><button type="button" class="txt" data-a="addmemo">Ajouter une ligne</button></div><p class="note">${memo ? 'Pense-bête, sans effet sur les totaux.' : 'Notez ici une dépense à ne pas oublier. Sans effet sur les totaux.'}</p>${memo}</section></div>`;
 }
 
+// Écart toléré, en euros, entre le solde Tréso et le bilan à ce jour : les petits écarts sont normaux.
+const TOLERANCE = 50;
 // Fin de mois. Soldes relevés moins salaires déjà versés = solde Tréso ; plus l'épargne nette du mois = bilan net.
 function vTres() {
   const y = S.y, mm = S.mm, r = M(mm), m = r.m, cell = cells(y, `m.${mm}.`), [ny, nm] = C.next(y, mm), nx = C.month(S.years, S.cfg, ny, nm), nbase = `m.${nm}.`;
@@ -635,6 +639,9 @@ function vTres() {
   const bas = acc.filter(([id]) => C.n(m.bank?.[id]?.v) < -0.004).map(([id, c]) => `${esc(c.l.replace(/^Solde /, ''))} est à découvert de ${eur(-m.bank[id].v)}.`);
   if (treso !== null && treso < -0.004) bas.unshift(`À renflouer : il manque ${eur(-treso)} pour garder intacts les salaires ${de(N)}.`);
   const color = v => v === null ? '' : clean(v) < 0 ? 'minus' : 'plus', kpi = (l, v) => `<div><span>${l}</span><b class="${color(v)}">${v === null ? '–' : sign(v)}</b></div>`;
+  const ecart = treso === null || !r.started ? null : Math.round(treso) - Math.round(r.toDate), juste = ecart !== null && Math.abs(ecart) <= TOLERANCE;
+  const ctl = ecart === null ? ['', 'À faire', 'Saisissez vos soldes et les données du mois pour lancer le contrôle.'] : juste ? ['bon', 'Cohérent', `L’écart reste sous ${TOLERANCE} €, rien à chercher.`]
+    : ['aver', 'À vérifier', ecart < 0 ? 'Il manque de l’argent en banque : dépense oubliée dans Mois, ou revenu saisi mais pas encore dans vos soldes.' : 'Il y a plus d’argent en banque que prévu : revenu oublié dans Mois, ou dépense saisie mais pas encore débitée.'];
   return `<section class="band tres"><div class="w">${monthBar()}<div class="verdict"><span>Bilan net ${de(name)}</span><strong class="${color(net)}">${net === null ? '–' : sign(net)}</strong></div>
   <div class="gauges">${kpi('Solde Tréso', treso)}${kpi('Épargne du mois', r.saved)}</div>${bas.length ? `<p class="bas" role="status">${bas.join(' ')}</p>` : ''}</div></section>
   <div class="w trio"><section class="card"><div class="ct"><h2>Soldes des comptes</h2></div>
@@ -647,6 +654,8 @@ function vTres() {
   <section class="card"><div class="ct"><h2>Épargne ${de(name)}</h2><a class="txt" href="#mois">Modifier dans Mois</a></div>
   ${line('Mis en épargne', amt(r.out), '<small>compte courant vers livret</small>')}${line('Repris sur l’épargne', amt(-r.inn), '<small>livret vers compte courant</small>')}
   <div class="ln tot"><div class="n">Épargne du mois</div>${amt(r.saved)}</div></section></div>
+  <section class="ctl ${ctl[0]}"><div class="dit"><h2>Contrôle avec l’onglet Mois</h2><p><b>${ctl[1]}</b> ${ctl[2]}</p></div>
+  <dl><div><dt>Solde Tréso</dt><dd>${treso === null ? '–' : sign0(treso)}</dd></div><div><dt>Bilan à ce jour</dt><dd>${r.started ? sign0(r.toDate) : '–'}</dd></div><div><dt>Écart</dt><dd class="ec">${ecart === null ? '–' : sign0(ecart)}</dd></div></dl></section>
   <section class="suite"><p>Report vers ${N} : <b>${nx.carry.auto ? treso === null ? '–' : eur(treso) : eur(nx.carry.v)}</b>${nx.carry.auto ? '' : ' (saisi à la main)'}</p><button type="button" class="main" data-a="nextm">Passer à ${N}</button></section>`;
 }
 
