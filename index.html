@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-3KrL9KZTEKtrd/HnjTh9ttLE9n0NabA842P5NoI2SGM=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-duprvFGqVLMc157M9bP1GpkcebntMvvvkTPBP6Dvix8='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-iVerrqlE26+U/N+2Cvi/e8S/086S0rSDLtWJYJkInU4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-qDr8LUxuueUZw3I9aRoIltBuzAn5djaHjy9q0Pe7Rxg='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -193,6 +193,7 @@ h1{display:flex;gap:8px}#lb,#lp{opacity:.38;transition:opacity .15s}#lb[aria-cur
 @media(max-width:900px){.duop{grid-template-columns:minmax(0,1fr)}}
 nav[hidden]{display:none!important}
 @media(max-width:720px){.duop{gap:12px}.rl{grid-template-columns:minmax(0,1fr) 88px 112px;gap:0 6px}.ps{grid-template-columns:minmax(0,1fr) 96px 80px}.pv .name{min-width:130px}.gr{column-gap:6px}.gy{width:38px;font-size:12px}.gy,.gl,.chart.plc{height:240px}.gx{font-size:12px}.gx:has(span:nth-child(7)) span:nth-child(even){font-size:0}nav#np{grid-template-columns:repeat(3,auto)}:root .mbar .auj{min-height:32px}:root .plb .mname{font-size:16px;letter-spacing:-.01em;padding:0}:root .mbar .auj:disabled{display:none}h1{gap:2px}.plb .add{padding:0 14px}.plb .add span{display:none}}
+.cto h2 b{margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}.maj{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:14px;color:var(--soft)}.maj span{margin-right:auto}.maj .neg{color:var(--bad)}
 
 /* camembert du mois */
 .cote{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start;align-items:start}@media(max-width:720px){.cote{gap:12px}}
@@ -567,9 +568,11 @@ const Plac = (() => {
     let rest = cash; const list = sorted(p.cag).map(([id, c]) => { const months = c.end ? left(today, c.end) : null, need = c.m ? r2(c.v * (months ?? 1)) : n(c.v), got = Math.max(0, Math.min(rest, need)); rest -= got; return { id, c, months, need, got }; });
     const need = list.reduce((s, x) => s + x.need, 0); return { list, need, got: list.reduce((s, x) => s + x.got, 0), free: cash - need };
   }
+  // Cours : le dernier saisi, ou la dernière clôture reçue (p.direct) si elle est plus récente.
   function position(p, id, d) {
     const c = p.pos[id], b = live(c.buys).map(([, x]) => x).filter(x => x.d <= d), q = b.reduce((s, x) => s + x.m / x.p, 0), cost = b.reduce((s, x) => s + x.m, 0);
-    const k = live(p.cours?.[id]).filter(([x, y]) => x <= d && has(y.v)).sort((x, y) => x[0] < y[0] ? -1 : 1).pop();
+    const k = live(p.cours?.[id]).filter(([x, y]) => x <= d && has(y.v)).sort((x, y) => x[0] < y[0] ? -1 : 1).pop(), a = p.direct?.[id];
+    if (has(a?.v) && a.d <= d && !(k?.[0] > a.d)) return { q, cost, px: a.v, at: a.d, auto: true, v: q * a.v, sold: c.sold && c.sold.d <= d ? c.sold : null };
     return { q, cost, px: k?.[1].v ?? null, at: k?.[0], v: k ? q * k[1].v : null, sold: c.sold && c.sold.d <= d ? c.sold : null };
   }
   // Parts de SCPI achetées à crédit : situation aujourd'hui, puis mois par mois jusqu'à l'équilibre.
@@ -622,7 +625,7 @@ const tone = v => clean(v) < 0 ? 'neg' : 'pos';
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
 const now = new Date(), host = window.budgetHote || window.claude;
-const S = { cfg: null, years: {}, plac: null, rd: '', y: now.getFullYear(), mm: MM[now.getMonth()], view: 'mois', all: false, rv: 'mois', q: '', fc: '', fs: '', eb: false };
+const S = { cfg: null, years: {}, plac: null, rd: '', cbusy: false, cerr: '', y: now.getFullYear(), mm: MM[now.getMonth()], view: 'mois', all: false, rv: 'mois', q: '', fc: '', fs: '', eb: false };
 let skipped = false, db = null, ready = false, chain = Promise.resolve(), pending = 0, dead = false;
 const undo = [];
 const VIEWS = ['mois', 'tresorerie', 'annee', 'placements', 'rendement', 'titres', 'recurrents', 'postes'];
@@ -899,6 +902,7 @@ const tds = v => td(v, sign0, v === null || v === undefined ? '' : tone(v));
 const enPlac = () => ['placements', 'rendement', 'titres'].includes(S.view);
 function espace() {
   const on = enPlac(), [a, b] = document.querySelectorAll('nav'); a.hidden = on; b.hidden = !on;
+  if (S.view === 'titres') majCours();
   for (const [id, ici] of [['lb', !on], ['lp', on]]) ici ? $(id).setAttribute('aria-current', 'true') : $(id).removeAttribute('aria-current');
 }
 
@@ -951,11 +955,35 @@ function interets(d, T) {
 
 function lignes(p, d, T) {
   if (!p.pos) return '';
-  const L = C.sorted(p.pos).map(([id, c]) => ({ id, c, ...Plac.position(p, id, d) })), on = L.filter(x => !x.sold && x.q), tot = on.reduce((s, x) => s + C.n(x.v), 0), goal = on.every(x => x.v !== null) && on.find(x => x.c.goal), sh = goal && tot ? C.n(goal.v) / tot * 100 : 0, cap5 = p.cap && T.e[p.cap.env]?.v >= p.cap.v, ok = goal && (sh >= goal.c.goal || cap5);
-  return `<section class="card"><div class="ct"><h2>Lignes du compte-titres</h2><button type="button" class="txt" data-a="pbuy">Ajouter un achat</button></div><div class="ps th"><div class="n">Ligne</div><div class="num">Cours</div><div class="num">Valeur</div></div>
-  ${on.map(x => `<div class="ps"><div class="n">${esc(x.c.l)}<small>${x.q.toLocaleString('fr-FR', { maximumFractionDigits: 3 })} parts à ${f2.format(x.cost / x.q)} €</small></div>${inp('plac', `cours.${x.id}.${d}.v`, '', p.cours?.[x.id]?.[d], 'Cours, ' + x.c.l, x.px !== null ? `placeholder="${f2.format(x.px)}" title="Cours du ${dl(x.at)}"` : '')}<div class="num">${x.v === null ? '–' : eur0(x.v)}${x.v === null ? '<small>cours à saisir</small>' : `<small class="${tone(x.v - x.cost)}">${sign0(x.v - x.cost)}</small>`}</div></div>`).join('')}
+  const der = d === Plac.dates(p).pop(), D = der && jour() > d ? jour() : d, L = C.sorted(p.pos).map(([id, c]) => ({ id, c, ...Plac.position(p, id, D) })), on = L.filter(x => !x.sold && x.q), tot = on.reduce((s, x) => s + C.n(x.v), 0), goal = on.every(x => x.v !== null) && on.find(x => x.c.goal), sh = goal && tot ? C.n(goal.v) / tot * 100 : 0, cap5 = p.cap && T.e[p.cap.env]?.v >= p.cap.v, ok = goal && (sh >= goal.c.goal || cap5);
+  const plein = on.length && on.every(x => x.v !== null), vus = on.map(x => x.at).filter(Boolean).sort(), auto = on.some(x => x.auto), regle = p.api?.cle && on.some(x => x.c.sym);
+  const quand = vus.length ? `${auto ? 'Clôture' : 'Cours'} du ${dl(vus[0], vus[0].slice(0, 4) !== D.slice(0, 4))}${vus[0] !== vus[vus.length - 1] ? ` au ${dl(vus[vus.length - 1], false)}` : ''}` : '';
+  return `<section class="card cto"><div class="ct"><h2>Compte-titres${plein ? ` <b>${eur0(tot)}</b>` : ''}</h2><button type="button" class="txt" data-a="pbuy">Ajouter un achat</button></div><div class="ps th"><div class="n">Ligne</div><div class="num">Cours</div><div class="num">Valeur</div></div>
+  ${on.map(x => `<div class="ps"><div class="n">${esc(x.c.l)}<small>${x.q.toLocaleString('fr-FR', { maximumFractionDigits: 3 })} parts à ${f2.format(x.cost / x.q)} €</small></div>${x.auto ? `<div class="num" title="Clôture du ${dl(x.at)}">${f2.format(x.px)}</div>` : inp('plac', `cours.${x.id}.${d}.v`, '', p.cours?.[x.id]?.[d], 'Cours, ' + x.c.l, x.px !== null ? `placeholder="${f2.format(x.px)}" title="Cours du ${dl(x.at)}"` : '')}<div class="num">${x.v === null ? '–' : eur0(x.v)}${x.v === null ? '<small>cours à saisir</small>' : `<small class="${tone(x.v - x.cost)}">${sign0(x.v - x.cost)}</small>`}</div></div>`).join('')}
   ${L.filter(x => x.sold).map(x => `<div class="ps"><div class="n">${esc(x.c.l)}<small>vendu le ${dl(x.sold.d)}</small></div><div class="num">–</div><div class="num">${eur0(x.sold.m)}<small class="${tone(x.sold.m - x.sold.inv)}">${sign0(x.sold.m - x.sold.inv)}</small></div></div>`).join('')}
+  ${der ? `<div class="maj"><span class="${S.cerr ? 'neg' : ''}" role="status">${S.cbusy ? 'Lecture des cours…' : S.cerr ? esc(S.cerr) : quand}</span>${regle ? `<button type="button" class="txt" data-a="pmaj" ${S.cbusy ? 'disabled' : ''}>Actualiser</button>` : ''}<button type="button" class="txt" data-a="pcours">${regle ? 'Régler' : 'Cours automatiques'}</button></div>` : ''}
   ${goal ? `<div class="but"><div class="ct"><b>${esc(goal.c.l)} : ${pct(sh / 100)}</b><span>objectif ${goal.c.goal} %</span></div><div class="bar"><i style="width:${Math.min(100, sh / goal.c.goal * 100)}%"></i></div><p class="note">${ok ? `Objectif atteint : ${esc(p.cap?.next || 'versements à réorienter')}.` : `Une fois l’objectif atteint${p.cap ? `, ou ${eur0(p.cap.v)} sur le compte` : ''} : ${esc(p.cap?.next || 'versements à réorienter')}.`}</p></div>` : ''}</section>`;
+}
+
+// Dernière clôture de chaque ligne chez Alpha Vantage. Seuls la clé et les symboles sortent ; ils sont dans les données, jamais dans ce code.
+const suivis = p => C.sorted(p?.pos || {}).filter(([, c]) => !c.sold && c.sym);
+async function majCours(force) {
+  const p = S.plac, cle = p?.api?.cle, L = suivis(p); if (!cle || !L.length || S.cbusy || !ready || dead) return;
+  if (!force && Date.now() - (+localStorage.getItem('budget.cours') || 0) < 216e5) return; // 6 h, pour rester sous 25 lectures par jour
+  localStorage.setItem('budget.cours', Date.now()); S.cbusy = true; S.cerr = ''; const neuf = {}, ko = []; if (force) render();
+  try {
+    for (const [i, [id, c]] of L.entries()) {
+      if (i) await new Promise(r => setTimeout(r, 1300)); // une lecture par seconde au plus
+      const r = await fetch(`https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=${encodeURIComponent(c.sym)}&apikey=${encodeURIComponent(cle)}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(15000) }), j = await r.json(), s = j['Time Series (Daily)'];
+      if (j.Information || j.Note) { S.cerr = 'Clé refusée ou limite de 25 lectures par jour atteinte'; break; }
+      const d = s && Object.keys(s).filter(x => /^20\d\d-\d\d-\d\d$/.test(x)).sort().pop(), v = d && Number(s[d]['4. close']), old = Plac.position(S.plac, id, jour()).px;
+      if (!(v > 0) || (old && (v > old * 2 || v < old / 2))) { ko.push(c.l); continue; } // symbole inconnu, ou autre titre ou devise
+      neuf[id] = { v, d };
+    }
+  } catch { S.cerr = 'Service de cours injoignable'; }
+  if (ko.length) S.cerr ||= `Cours à vérifier : ${ko.join(', ')}`;
+  S.cbusy = false; const ch = Object.fromEntries(Object.entries(neuf).filter(([id, x]) => { const o = S.plac?.direct?.[id]; return o?.d !== x.d || o?.v !== x.v; }));
+  if (S.plac && Object.keys(ch).length) save('plac', { direct: ch }, false); else render();
 }
 
 function credit(p, today) {
@@ -987,7 +1015,9 @@ const placActs = {
     const t = jour(), v = t.slice(0, 8) + (t.slice(8) >= '16' ? '16' : '01');
     ask('Nouveau relevé', `<label>Date<input type="date" name="d" id="d-d" required value="${v}" max="${t}"></label><p class="note">Le 1er ou le 16, selon votre habitude. Un relevé déjà existant s’ouvre pour être complété.</p>`, f => {
       if (!/^20\d\d-\d\d-\d\d$/.test(f.d) || f.d > t) return false;
-      S.rd = f.d; if (!S.plac.rel?.[f.d]) save('plac', { rel: { [f.d]: {} } }); render();
+      // Le relevé garde les cours du moment, qui ne bougeront plus ensuite.
+      const fixe = Object.fromEntries(C.sorted(S.plac.pos || {}).map(([id]) => [id, Plac.position(S.plac, id, f.d)]).filter(([, x]) => x.auto && !x.sold).map(([id, x]) => [id, { [x.at]: { v: x.px } }]));
+      S.rd = f.d; if (!S.plac.rel?.[f.d]) save('plac', { rel: { [f.d]: {} }, cours: fixe }); render();
     });
   },
   pint() {
@@ -1025,6 +1055,18 @@ const placActs = {
       toast('Achat ajouté.', 'Annuler', back);
     });
     const maj = () => { $('d-lib').hidden = !!$('d-k').value; }; $('d-k').onchange = maj; maj(); $('d-m').focus();
+  },
+  pmaj: () => { majCours(true); },
+  pcours() {
+    const p = S.plac, L = C.sorted(p.pos).filter(([, c]) => !c.sold);
+    ask('Cours automatiques', `<p class="note">Dernière clôture de bourse, lue chez Alpha Vantage. Le service reçoit la clé et les symboles, jamais vos quantités.</p><label>Clé Alpha Vantage<input name="cle" id="d-cle" autocomplete="off" spellcheck="false" value="${esc(p.api?.cle)}"></label><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">Obtenir une clé gratuite</a>${L.map(([id, c]) => `<label>Symbole, ${esc(c.l)}<input name="s_${id}" autocomplete="off" spellcheck="false" value="${esc(c.sym)}" placeholder="ex. MBG.DEX"></label>`).join('')}<p class="note" id="d-n">Symboles cotés en euros. « .DEX » désigne Francfort (Xetra).</p>`, f => {
+      const cle = f.cle.trim(), sy = L.map(([id]) => [id, f['s_' + id].trim().toUpperCase()]), say = t => { $('d-n').textContent = t; return false; };
+      if (cle && !/^[a-z0-9]{8,40}$/i.test(cle)) return say('Cette clé n’a pas la forme attendue : des lettres et des chiffres seulement.');
+      if (sy.some(([, s]) => s && !/^[A-Z0-9.-]{1,20}$/.test(s))) return say('Un des symboles n’a pas la forme attendue.');
+      const chg = sy.filter(([id, s]) => s !== (p.pos[id].sym || ''));
+      S.cerr = ''; save('plac', { api: { cle: cle || null }, pos: Object.fromEntries(sy.map(([id, s]) => [id, { sym: s || null }])), ...(chg.length ? { direct: Object.fromEntries(chg.map(([id]) => [id, null])) } : {}) }, false);
+      majCours(true);
+    });
   },
   pscpi() {
     const s = S.plac.scpi, ym = jour().slice(0, 7), px = Plac.scpi(S.plac, jour()).px, fr = v => String(v ?? '').replace('.', ',');
