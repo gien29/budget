@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-iVerrqlE26+U/N+2Cvi/e8S/086S0rSDLtWJYJkInU4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-qDr8LUxuueUZw3I9aRoIltBuzAn5djaHjy9q0Pe7Rxg='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-z/bD0Mhb2kPsPBCPObuT3M+KzjM+BTeXcAZ1WD/IZkY=' 'sha256-iVerrqlE26+U/N+2Cvi/e8S/086S0rSDLtWJYJkInU4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-SbfyZaHhbzU6gumfTrws+zhKhu0ibWFBNsDoTuUPi7U='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -194,6 +194,7 @@ h1{display:flex;gap:8px}#lb,#lp{opacity:.38;transition:opacity .15s}#lb[aria-cur
 nav[hidden]{display:none!important}
 @media(max-width:720px){.duop{gap:12px}.rl{grid-template-columns:minmax(0,1fr) 88px 112px;gap:0 6px}.ps{grid-template-columns:minmax(0,1fr) 96px 80px}.pv .name{min-width:130px}.gr{column-gap:6px}.gy{width:38px;font-size:12px}.gy,.gl,.chart.plc{height:240px}.gx{font-size:12px}.gx:has(span:nth-child(7)) span:nth-child(even){font-size:0}nav#np{grid-template-columns:repeat(3,auto)}:root .mbar .auj{min-height:32px}:root .plb .mname{font-size:16px;letter-spacing:-.01em;padding:0}:root .mbar .auj:disabled{display:none}h1{gap:2px}.plb .add{padding:0 14px}.plb .add span{display:none}}
 .cto h2 b{margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}.maj{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:14px;color:var(--soft)}.maj span{margin-right:auto}.maj .neg{color:var(--bad)}
+.col{display:grid;gap:20px;min-width:0}#dlg .nl{display:grid;gap:inherit}#dlg .nl[hidden]{display:none}@media(max-width:720px){.col{gap:12px}}
 
 /* camembert du mois */
 .cote{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start;align-items:start}@media(max-width:720px){.cote{gap:12px}}
@@ -941,7 +942,7 @@ function vPlac() {
   const perf = `<section class="card"><div class="ct"><h2>Ce que rapporte chaque support</h2></div><div class="scroll"><table><thead><tr><th class="name">Support</th><th>Versé</th><th>Valeur</th><th>Gain total</th><th>Gain en %</th><th>Par an</th><th>Gain ${Y}</th><th>Disponible</th></tr></thead><tbody>${envs.map(([id, c]) => { const e = T.e[id]; return `<tr><td class="name">${esc(c.l)}${e.fee ? `<small>dont ${eur0(e.fee)} de frais${c.fee ? ' et prélèvements' : ''}</small>` : ''}</td>${td(e.inv)}${td(e.tot)}${tds(e.gain)}${td(e.inv ? e.gain / e.inv : null, pct)}${td(e.rate, pct)}${tds(e.gy)}<td>${esc(c.dispo || 'tout de suite')}</td></tr>`; }).join('')}<tr class="tot"><td class="name">Total</td><td></td>${td(T.tot)}<td></td><td></td><td></td>${tds(T.gy)}<td></td></tr></tbody></table></div><p class="note">Le gain se mesure sur vos versements, frais compris. « Par an » tient compte de la date de chaque versement et s’affiche après un an.</p></section>`;
 
   if (S.view === 'rendement') return band + perf + versements(p, Y, envs);
-  if (S.view === 'titres') return band + `<div class="w duop">${lignes(p, d, T)}${credit(p, today)}</div>`;
+  if (S.view === 'titres') return band + `<div class="w duop"><div class="col">${comptes(p).map(e => lignes(p, d, T, e)).join('')}</div>${credit(p, today)}</div>`;
   return band + `<div class="w duop">${releve}${cag}</div>` + chart;
 }
 
@@ -953,12 +954,15 @@ function interets(d, T) {
   return `<div class="int"><p class="note">Saisissez les soldes sans les intérêts de ${Y - 1}, et ces intérêts à part. Ils repartent de zéro au relevé suivant.</p>${fait ? `<p class="note"><b>${eur(fait.v)} d’intérêts comptés dans les revenus de janvier ${Y}.</b></p>` : `<button type="button" class="txt" data-a="pint">Compter les ${eur(intTot(T))} d’intérêts dans les revenus de janvier</button>`}</div>`;
 }
 
-function lignes(p, d, T) {
-  if (!p.pos) return '';
-  const der = d === Plac.dates(p).pop(), D = der && jour() > d ? jour() : d, L = C.sorted(p.pos).map(([id, c]) => ({ id, c, ...Plac.position(p, id, D) })), on = L.filter(x => !x.sold && x.q), tot = on.reduce((s, x) => s + C.n(x.v), 0), goal = on.every(x => x.v !== null) && on.find(x => x.c.goal), sh = goal && tot ? C.n(goal.v) / tot * 100 : 0, cap5 = p.cap && T.e[p.cap.env]?.v >= p.cap.v, ok = goal && (sh >= goal.c.goal || cap5);
+// Chaque ligne appartient à un compte ; sans indication, au compte-titres.
+const cto = p => p.cap?.env || 'cto', compte = (p, c) => c.env || cto(p);
+const comptes = p => { const e = new Set(C.live(p.pos).map(([, c]) => compte(p, c))); return [cto(p), ...C.sorted(p.env).map(([id]) => id).filter(id => id !== cto(p))].filter(id => e.has(id)); };
+function lignes(p, d, T, env) {
+  const nom = env === cto(p) ? 'Compte-titres' : p.env[env]?.l || 'Compte';
+  const der = d === Plac.dates(p).pop(), D = der && jour() > d ? jour() : d, L = C.sorted(p.pos).filter(([, c]) => compte(p, c) === env).map(([id, c]) => ({ id, c, ...Plac.position(p, id, D) })), on = L.filter(x => !x.sold && x.q), tot = on.reduce((s, x) => s + C.n(x.v), 0), goal = on.every(x => x.v !== null) && on.find(x => x.c.goal), sh = goal && tot ? C.n(goal.v) / tot * 100 : 0, cap5 = p.cap && T.e[p.cap.env]?.v >= p.cap.v, ok = goal && (sh >= goal.c.goal || cap5);
   const plein = on.length && on.every(x => x.v !== null), vus = on.map(x => x.at).filter(Boolean).sort(), auto = on.some(x => x.auto), regle = p.api?.cle && on.some(x => x.c.sym);
   const quand = vus.length ? `${auto ? 'Clôture' : 'Cours'} du ${dl(vus[0], vus[0].slice(0, 4) !== D.slice(0, 4))}${vus[0] !== vus[vus.length - 1] ? ` au ${dl(vus[vus.length - 1], false)}` : ''}` : '';
-  return `<section class="card cto"><div class="ct"><h2>Compte-titres${plein ? ` <b>${eur0(tot)}</b>` : ''}</h2><button type="button" class="txt" data-a="pbuy">Ajouter un achat</button></div><div class="ps th"><div class="n">Ligne</div><div class="num">Cours</div><div class="num">Valeur</div></div>
+  return `<section class="card cto"><div class="ct"><h2>${esc(nom)}${plein ? ` <b>${eur0(tot)}</b>` : ''}</h2><button type="button" class="txt" data-a="pbuy" data-env="${env}">Ajouter un achat</button></div><div class="ps th"><div class="n">Ligne</div><div class="num">Cours</div><div class="num">Valeur</div></div>
   ${on.map(x => `<div class="ps"><div class="n">${esc(x.c.l)}<small>${x.q.toLocaleString('fr-FR', { maximumFractionDigits: 3 })} parts à ${f2.format(x.cost / x.q)} €</small></div>${x.auto ? `<div class="num" title="Clôture du ${dl(x.at)}">${f2.format(x.px)}</div>` : inp('plac', `cours.${x.id}.${d}.v`, '', p.cours?.[x.id]?.[d], 'Cours, ' + x.c.l, x.px !== null ? `placeholder="${f2.format(x.px)}" title="Cours du ${dl(x.at)}"` : '')}<div class="num">${x.v === null ? '–' : eur0(x.v)}${x.v === null ? '<small>cours à saisir</small>' : `<small class="${tone(x.v - x.cost)}">${sign0(x.v - x.cost)}</small>`}</div></div>`).join('')}
   ${L.filter(x => x.sold).map(x => `<div class="ps"><div class="n">${esc(x.c.l)}<small>vendu le ${dl(x.sold.d)}</small></div><div class="num">–</div><div class="num">${eur0(x.sold.m)}<small class="${tone(x.sold.m - x.sold.inv)}">${sign0(x.sold.m - x.sold.inv)}</small></div></div>`).join('')}
   ${der ? `<div class="maj"><span class="${S.cerr ? 'neg' : ''}" role="status">${S.cbusy ? 'Lecture des cours…' : S.cerr ? esc(S.cerr) : quand}</span>${regle ? `<button type="button" class="txt" data-a="pmaj" ${S.cbusy ? 'disabled' : ''}>Actualiser</button>` : ''}<button type="button" class="txt" data-a="pcours">${regle ? 'Régler' : 'Cours automatiques'}</button></div>` : ''}
@@ -969,7 +973,7 @@ function lignes(p, d, T) {
 const suivis = p => C.sorted(p?.pos || {}).filter(([, c]) => !c.sold && c.sym);
 async function majCours(force) {
   const p = S.plac, cle = p?.api?.cle, L = suivis(p); if (!cle || !L.length || S.cbusy || !ready || dead) return;
-  if (!force && Date.now() - (+localStorage.getItem('budget.cours') || 0) < 216e5) return; // 6 h, pour rester sous 25 lectures par jour
+  if (!force && Date.now() - (+localStorage.getItem('budget.cours') || 0) < 288e5) return; // 8 h, pour rester sous 25 lectures par jour
   localStorage.setItem('budget.cours', Date.now()); S.cbusy = true; S.cerr = ''; const neuf = {}, ko = []; if (force) render();
   try {
     for (const [i, [id, c]] of L.entries()) {
@@ -1045,13 +1049,13 @@ const placActs = {
     }, d.id ? '<button type="button" data-x="del">Supprimer</button>' : '');
     if (d.id) g.querySelector('[data-x=del]').onclick = () => { g.close(); save('plac', { cag: { [d.id]: null } }); toast('Cagnotte supprimée.', 'Annuler', back); };
   },
-  pbuy() {
-    const p = S.plac, t = jour(), L = C.sorted(p.pos).filter(([, c]) => !c.sold);
-    ask('Ajouter un achat', `<label>Ligne<select name="k" id="d-k">${L.map(([id, c]) => `<option value="${id}">${esc(c.l)}</option>`).join('')}<option value="">Nouvelle ligne</option></select></label><label id="d-lib" hidden>Nom<input name="l" id="d-l"></label><label>Date<input type="date" name="d" required value="${t}" max="${t}"></label><label>Montant<input name="m" id="d-m" inputmode="decimal" autocomplete="off" required></label><label>Cours d’achat<input name="p" inputmode="decimal" autocomplete="off" required></label><label class="ckl"><input type="checkbox" name="mv" checked>Ajouter aux versements du mois</label><p class="note" id="d-n">À décocher si vous réinvestissez une vente.</p>`, f => {
-      const m = C.parse(f.m), px = Number(f.p.replace(/[\s€]/g, '').replace(',', '.')), say = x => { $('d-n').textContent = x; return false; };
-      if (!(m > 0) || !(px > 0)) return say('Le montant et le cours doivent être des nombres positifs.'); if (!f.k && !f.l.trim()) return say('Donnez un nom à cette ligne.');
-      const id = f.k || uid(), ym = f.d.slice(0, 7), env = p.cap?.env || 'cto', cur = p.mv?.[env]?.[ym];
-      save('plac', { pos: { [id]: { ...(f.k ? {} : { l: f.l.trim(), o: lastO(p.pos) }), buys: { [uid()]: { d: f.d, m, p: px } } } }, cours: { [id]: { [f.d]: { v: px } } }, ...(f.mv ? { mv: { [env]: { [ym]: { v: Math.round((C.n(cur?.v) + m) * 100) / 100, vx: null } } } } : {}) });
+  pbuy(e) {
+    const p = S.plac, t = jour(), ici = e.env || cto(p), L = C.sorted(p.pos).filter(([, c]) => !c.sold && compte(p, c) === ici), K = C.sorted(p.env).filter(([, c]) => c.k === 'titres' && !c.off);
+    ask('Ajouter un achat', `<label>Ligne<select name="k" id="d-k">${L.map(([id, c]) => `<option value="${id}">${esc(c.l)}</option>`).join('')}<option value="">Nouvelle ligne</option></select></label><div id="d-lib" class="nl" hidden><label>Nom<input name="l" id="d-l"></label><label>Compte<select name="e">${K.map(([id, c]) => `<option value="${id}" ${id === ici ? 'selected' : ''}>${esc(c.l)}</option>`).join('')}</select></label></div><label>Date<input type="date" name="d" required value="${t}" max="${t}"></label><label>Montant<input name="m" id="d-m" inputmode="decimal" autocomplete="off" required></label><label>Nombre de parts<input name="q" inputmode="decimal" autocomplete="off" placeholder="ou le cours d’achat"></label><label>Cours d’achat<input name="p" inputmode="decimal" autocomplete="off" placeholder="calculé si les parts sont données"></label><label class="ckl"><input type="checkbox" name="mv" checked>Ajouter aux versements du mois</label><p class="note" id="d-n">À décocher si vous réinvestissez une vente.</p>`, f => {
+      const m = C.parse(f.m), nb = v => Number(v.replace(/[\s€]/g, '').replace(',', '.')), q = nb(f.q), px = f.q.trim() ? m / q : nb(f.p), say = x => { $('d-n').textContent = x; return false; };
+      if (!(m > 0) || !(px > 0) || !Number.isFinite(px)) return say('Donnez un montant, et le nombre de parts ou le cours d’achat.'); if (!f.k && !f.l.trim()) return say('Donnez un nom à cette ligne.');
+      const id = f.k || uid(), ym = f.d.slice(0, 7), env = f.k ? ici : f.e || ici, cur = p.mv?.[env]?.[ym];
+      save('plac', { pos: { [id]: { ...(f.k ? {} : { l: f.l.trim(), o: lastO(p.pos), ...(env === cto(p) ? {} : { env }) }), buys: { [uid()]: { d: f.d, m, p: px } } } }, cours: { [id]: { [f.d]: { v: px } } }, ...(f.mv ? { mv: { [env]: { [ym]: { v: Math.round((C.n(cur?.v) + m) * 100) / 100, vx: null } } } } : {}) });
       toast('Achat ajouté.', 'Annuler', back);
     });
     const maj = () => { $('d-lib').hidden = !!$('d-k').value; }; $('d-k').onchange = maj; maj(); $('d-m').focus();
@@ -1059,7 +1063,7 @@ const placActs = {
   pmaj: () => { majCours(true); },
   pcours() {
     const p = S.plac, L = C.sorted(p.pos).filter(([, c]) => !c.sold);
-    ask('Cours automatiques', `<p class="note">Dernière clôture de bourse, lue chez Alpha Vantage. Le service reçoit la clé et les symboles, jamais vos quantités.</p><label>Clé Alpha Vantage<input name="cle" id="d-cle" autocomplete="off" spellcheck="false" value="${esc(p.api?.cle)}"></label><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">Obtenir une clé gratuite</a>${L.map(([id, c]) => `<label>Symbole, ${esc(c.l)}<input name="s_${id}" autocomplete="off" spellcheck="false" value="${esc(c.sym)}" placeholder="ex. MBG.DEX"></label>`).join('')}<p class="note" id="d-n">Symboles cotés en euros. « .DEX » désigne Francfort (Xetra).</p>`, f => {
+    ask('Cours automatiques', `<p class="note">Dernière clôture de bourse, lue chez Alpha Vantage. Le service reçoit la clé et les symboles, jamais vos quantités.</p><label>Clé Alpha Vantage<input name="cle" id="d-cle" autocomplete="off" spellcheck="false" value="${esc(p.api?.cle)}"></label><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">Obtenir une clé gratuite</a>${L.map(([id, c]) => `<label>Symbole, ${esc(c.l)}${compte(p, c) === cto(p) ? '' : ` (${esc(p.env[compte(p, c)]?.l)})`}<input name="s_${id}" autocomplete="off" spellcheck="false" value="${esc(c.sym)}" placeholder="ex. MBG.DEX"></label>`).join('')}<p class="note" id="d-n">Symboles cotés en euros. « .DEX » désigne Francfort (Xetra), « .PAR » Paris.</p>`, f => {
       const cle = f.cle.trim(), sy = L.map(([id]) => [id, f['s_' + id].trim().toUpperCase()]), say = t => { $('d-n').textContent = t; return false; };
       if (cle && !/^[a-z0-9]{8,40}$/i.test(cle)) return say('Cette clé n’a pas la forme attendue : des lettres et des chiffres seulement.');
       if (sy.some(([, s]) => s && !/^[A-Z0-9.-]{1,20}$/.test(s))) return say('Un des symboles n’a pas la forme attendue.');
