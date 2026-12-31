@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-6kA8FJCjge8ZC8ApaOi79jCmyDiBNz/+YLPZB3lB9Sc=' 'sha256-pY+SqyAXAUsWFqGomLnM2J3b3XxD8LuDNubBtb+khj4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-JuxcDEds8D6vtNgPbXlJxrqK5vGkpA1isBXVXYpJUNY='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-GWrAfQhfPcGx50zeUouKNCKVIxTmSSq5Si1IeYCP7/o=' 'sha256-pY+SqyAXAUsWFqGomLnM2J3b3XxD8LuDNubBtb+khj4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-JuxcDEds8D6vtNgPbXlJxrqK5vGkpA1isBXVXYpJUNY='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -289,7 +289,7 @@ nav[hidden]{display:none!important}
 <dialog id="sdlg"></dialog><script src="config.js"></script><script>// Données dans le dossier d'application Dropbox de la personne. Aucun secret ici : la connexion passe par le compte
 // Dropbox (OAuth avec PKCE) et l'autorisation obtenue ne porte que sur le dossier de l'application.
 (() => {
-  const $ = id => document.getElementById(id), KEY = String(window.CLE_DROPBOX || '').trim(), FILE = '/budget.json', BAK = '/sauvegardes', KEEP = 90;
+  const $ = id => document.getElementById(id), KEY = String(window.CLE_DROPBOX || '').trim(), FILE = '/budget.json', BAK = '/sauvegardes', JOURS = 30, MOIS = 12;
   const API = 'https://api.dropboxapi.com', CONTENT = 'https://content.dropboxapi.com';
   const HERE = location.origin + location.pathname.replace(/index\.html$/, '');
   const isObj = v => v && typeof v === 'object' && !Array.isArray(v), BAD = new Set(['__proto__', 'constructor', 'prototype']);
@@ -357,14 +357,34 @@ nav[hidden]{display:none!important}
   let docs = null, rev = null, text = null, chain = Promise.resolve(), ready, live = false;
   const opened = new Promise(r => ready = r), subs = new Set(), meta = { fromCache: false, hasPendingWrites: false };
   const adopt = f => { docs = f.docs; rev = f.rev; text = f.text; };
+  /* ---------- sauvegardes ----------
+     AAAA-MM-JJ.json : avant la première saisie du jour, gardée 30 jours ; mois-AAAA-MM.json : fin de mois, gardée 12 mois ;
+     annee-AAAA.json : fin d'année, gardée sans limite. Les copies « avant-remplacement » ne sont jamais supprimées. */
+  const local = d => d.toLocaleDateString('sv-SE'), add = (n, t) => upload(`${BAK}/${n}.json`, t, 'add').catch(e => { if (e.code !== 'conflit') throw e; });
+  const last = () => { try { const d = new Date(JSON.parse(text).at); return isNaN(d) ? '' : local(d); } catch { return ''; } }; // jour de la dernière saisie
   async function backup(name) {
-    if (store.get('copie') === name) return;
-    try { await upload(`${BAK}/${name}.json`, text, 'add'); } catch (e) { if (e.code !== 'conflit') throw e; }
-    if (/^\d{4}-\d\d-\d\d$/.test(name)) {
-      store.set('copie', name);
-      const old = (await list()).filter(n => /^\d{4}-\d\d-\d\d\.json$/.test(n)).slice(0, -KEEP);
-      for (const n of old) await call(API, '/2/files/delete_v2', { path: `${BAK}/${n}` });
-    }
+    const now = today(), day = name === now;
+    if (day && store.get('copie') === name) return;
+    try { const m = await (await call(API, '/2/files/get_metadata', { path: FILE })).json(); if (m.rev !== rev) { const f = await read(); if (f) adopt(f); } } catch (e) { if (e.code !== 'absent') throw e; }
+    const l = last();
+    if (l && l.slice(0, 7) < now.slice(0, 7)) await add('mois-' + l.slice(0, 7), text);
+    if (l && l.slice(0, 4) < now.slice(0, 4)) await add('annee-' + l.slice(0, 4), text);
+    await add(name, text);
+    if (day) { store.set('copie', name); await purge(now).catch(e => console.error(e)); } // un ménage manqué ne bloque pas la saisie, il reprend le lendemain
+  }
+  // Une copie n'est supprimée qu'une fois relayée : le jour par la copie de son mois, le mois par celle de son année.
+  async function purge(now) {
+    const [Y, M, J] = now.split('-').map(Number), names = await list(), have = new Set(names);
+    const clean = async (rx, min, relay) => {
+      const old = names.filter(n => rx.test(n) && n.match(rx)[1] < min), by = {};
+      for (const n of old) by[relay(n.match(rx)[1])] = n; // liste triée : la plus récente de la période
+      for (const [to, n] of Object.entries(by)) if (!have.has(to)) {
+        await call(API, '/2/files/copy_v2', { from_path: `${BAK}/${n}`, to_path: `${BAK}/${to}` }).catch(e => { if (e.code !== 'conflit') throw e; }); have.add(to); names.push(to); names.sort();
+      }
+      for (const n of old) await call(API, '/2/files/delete_v2', { path: `${BAK}/${n}` }).catch(e => { if (e.code !== 'absent') throw e; });
+    };
+    await clean(/^(\d{4}-\d\d-\d\d)\.json$/, local(new Date(Y, M - 1, J - JOURS)), d => `mois-${d.slice(0, 7)}.json`);
+    await clean(/^mois-(\d{4}-\d\d)\.json$/, local(new Date(Y, M - 1 - MOIS, 1)).slice(0, 7), m => `annee-${m.slice(0, 4)}.json`);
   }
   // Dropbox refuse l'écriture si un autre appareil a modifié le fichier entre-temps. On relit alors sa version et on
   // n'y remplace que la case saisie ici : les deux saisies sont gardées.
@@ -432,7 +452,7 @@ nav[hidden]{display:none!important}
       <div class="act"><button type="button" id="s-json">Télécharger une copie</button><button type="button" id="s-imp">Remplacer par une copie</button><input type="file" id="s-file" accept=".json,application/json" hidden></div>
       <div id="s-ask" class="act" hidden><p id="s-q"></p><button type="button" class="main" id="s-yes">Remplacer</button></div>
       <p class="err" id="s-err" role="alert"></p><div class="act"><button type="button" id="s-out">Déconnecter cet appareil</button><button type="button" id="s-x">Fermer</button></div></div>`;
-    list().then(l => $('s-info').textContent = `Fichier budget.json et dossier « sauvegardes » dans le dossier de l’application. ${l.length} copie${l.length > 1 ? 's' : ''}, une par jour de saisie.`, () => $('s-info').textContent = 'Dossier momentanément inaccessible.');
+    list().then(l => $('s-info').textContent = `Fichier budget.json et dossier « sauvegardes » dans le dossier de l’application. ${l.length} copie${l.length > 1 ? 's' : ''} : une par jour de saisie (30 jours), une par mois (12 mois), une par an (sans limite).`, () => $('s-info').textContent = 'Dossier momentanément inaccessible.');
     $('s-x').onclick = () => d.close(); let next = null;
     $('s-json').onclick = () => save(`budget-${today()}.json`, new Blob([JSON.stringify({ docs })], { type: 'application/json' })).catch(e => $('s-err').textContent = e.message);
     $('s-imp').onclick = () => $('s-file').click();
