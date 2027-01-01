@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-GWrAfQhfPcGx50zeUouKNCKVIxTmSSq5Si1IeYCP7/o=' 'sha256-pY+SqyAXAUsWFqGomLnM2J3b3XxD8LuDNubBtb+khj4=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-yWKnLx2n3NyStmLKGShceyHp/RYtYviQJIGO1TNXZqI='">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; connect-src https://api.dropboxapi.com https://content.dropboxapi.com https://www.alphavantage.co; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self' 'sha256-px0ZroW0eiviLNwh/eyDei5ZIsG5kU5Ps+qiOSOZqLM=' 'sha256-GWrAfQhfPcGx50zeUouKNCKVIxTmSSq5Si1IeYCP7/o=' 'sha256-sCQQuejdr2T64v4OTojbexpOcJpLkxL02Lub+NdnJII=' 'sha256-ewHgSyY5iz/jRhoD3ZIeI/em0AbEb1MSC2/c2L0W570=' 'sha256-Ip8QSWog392fx3jZMZ+E/HUvM4GKv75HGcpvroF9lPM='">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B41"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><link rel="manifest" href="manifest.webmanifest"><title>B41</title><style>:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0d1213);--card:light-dark(#fff,#161c1d);--ink:light-dark(#14191a,#eef2f1);--soft:light-dark(#5b6667,#9fabab);--line:light-dark(#e4e9e8,#273031);--fill:light-dark(#f3f5f4,#20282a);--deep:light-dark(#0b5d63,#0c4a50);--on:#fff;--dim:#bfdcdd;--act:light-dark(#0b5d63,#7fd0d6);--in:light-dark(#0082a0,#0a94b5);--out:light-dark(#d9643f,#dd6a45);--bad:light-dark(#b23a1c,#ff9d84);--good:light-dark(#0b6b52,#74d3b1);--g:clamp(16px,3vw,40px);--fam:Geist;--r:12px;--ri:7px;--rb:8px;--minus:#ffc3ae;--addbg:#fff;--addfg:#0b4a4f;--onmain:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -593,10 +593,23 @@ const Plac = (() => {
     if (!f.length || !(v > 0) || Math.max(...f.map(x => x[0])) < 1) return null;
     let a = -0.95, b = 3; for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (f.reduce((s, [t, c]) => s + c * (1 + m) ** t, 0) > v) b = m; else a = m; } return a;
   }
+  const jours = (a, b) => (new Date(b) - new Date(a)) / 864e5, unAn = d => `${d.slice(0, 4) - 1}${d.slice(4)}`;
+  // Livret : intérêts des 12 derniers mois rapportés au solde moyen, ramenés à l'année. Le compteur d'intérêts repart de zéro après le 1er janvier.
+  function livret(p, id, d) {
+    const r = dates(p).filter(x => x >= unAn(d) && x <= d && has(p.rel[x][id]?.v) && has(p.rel[x][id]?.i)).map(x => ({ d: x, v: n(p.rel[x][id].v), i: n(p.rel[x][id].i) })); let g = 0, base = 0, t = 0;
+    for (let k = 1; k < r.length; k++) { const a = r[k - 1], b = r[k], neuf = a.d.endsWith('-01-01'), j = jours(a.d, b.d); g += neuf || b.i < a.i ? b.i : b.i - a.i; base += (a.v + (neuf ? a.i : 0)) * j; t += j; }
+    return t >= 80 && base > 0 ? { t: g / base * 365, g, de: r[0].d } : null;
+  }
+  // Support sans versement noté : évolution de la valeur depuis le relevé d'il y a un an.
+  function douze(p, id, d) {
+    const a = last(p, id, unAn(d)), b = last(p, id, d); const s = a ? dates(p).filter(x => x >= a.d && x <= d && has(p.rel[x][id]?.v)).map(x => n(p.rel[x][id].v)) : [];
+    if (s.some((v, k) => k && Math.abs(v / (s[k - 1] || 1) - 1) > .25)) return null; // un saut pareil est un versement ou un retrait, pas un rendement
+    return a && b && n(a.v) > 0 && jours(a.d, unAn(d)) <= 31 ? { t: b.v / a.v - 1, g: b.v - a.v, de: a.d } : null;
+  }
   function env(p, id, d) {
     const c = p.env[id], Y = year(d), y0 = Y + '-01-01', cur = last(p, id, d), i = c.k === 'livret' ? n(last(p, id, d, 'i', y0)?.v) : 0, all = moves(p, id, '', ym(d)), yr = moves(p, id, Y + '-01', ym(d)), ref = last(p, id, y0);
     const v = n(cur?.v), known = live(p.mv?.[id]).some(([, x]) => n(x.v));
-    return { v, i, tot: v + i, at: cur?.d, inv: known ? all.v : null, fee: all.f, gain: known && cur ? v - all.v : null, rate: known ? rate(p, id, d, v) : null,
+    return { v, i, tot: v + i, at: cur?.d, inv: known ? all.v : null, fee: all.f, gain: known && cur ? v - all.v : null, rate: known ? rate(p, id, d, v) : null, an: c.k === 'livret' ? livret(p, id, d) : known ? null : douze(p, id, d),
       gy: c.k === 'livret' ? i : !cur || (!ref && !known) ? null : v - n(ref?.v) - yr.v };
   }
   function total(p, d) {
@@ -1061,7 +1074,7 @@ function vPlac() {
     <div class="gx" style="${cols}">${mois.map(([m, n], i) => `<span style="grid-column:span ${n}">${SHORT[+m.slice(5) - 1]}${!i || m.slice(5) === '01' ? `<small>${m.slice(0, 4)}</small>` : ''}</span>`).join('')}</div></div></div>${legDet}<p class="note">Le plus haut atteint ${eur0(top)}. Un clic ouvre le relevé${det ? ', et ses valeurs s’affichent ci-dessus' : ''}.</p></section>` : '';
 
   /* rendement */
-  const perf = `<section class="card"><div class="ct"><h2>Ce que rapporte chaque support</h2></div><div class="scroll"><table><thead><tr><th class="name">Support</th><th>Versé</th><th>Valeur</th><th>Gain total</th><th>Gain en %</th><th>Par an</th><th>Gain ${Y}</th><th>Disponible</th></tr></thead><tbody>${envs.map(([id, c]) => { const e = T.e[id]; return `<tr><td class="name">${esc(c.l)}${e.fee ? `<small>dont ${eur0(e.fee)} de frais${c.fee ? ' et prélèvements' : ''}</small>` : ''}</td>${td(e.inv)}${td(e.tot)}${tds(e.gain)}${td(e.inv ? e.gain / e.inv : null, pct)}${td(e.rate, pct)}${tds(e.gy)}<td>${esc(c.dispo || 'tout de suite')}</td></tr>`; }).join('')}<tr class="tot"><td class="name">Total</td><td></td>${td(T.tot)}<td></td><td></td><td></td>${tds(T.gy)}<td></td></tr></tbody></table></div><p class="note">Le gain se mesure sur vos versements, frais compris. « Par an » tient compte de la date de chaque versement et s’affiche après un an.</p></section>`;
+  const perf = `<section class="card"><div class="ct"><h2>Ce que rapporte chaque support</h2></div><div class="scroll"><table><thead><tr><th class="name">Support</th><th>Versé</th><th>Valeur</th><th>Gain total</th><th>Gain en %</th><th>Par an</th><th>Gain ${Y}</th><th>Disponible</th></tr></thead><tbody>${envs.map(([id, c]) => { const e = T.e[id]; return `<tr><td class="name">${esc(c.l)}${e.fee ? `<small>dont ${eur0(e.fee)} de frais${c.fee ? ' et prélèvements' : ''}</small>` : ''}</td>${td(e.inv)}${td(e.tot)}${tds(e.gain)}${td(e.inv ? e.gain / e.inv : null, pct)}${e.an ? `<td>${pct(e.an.t)}<small>${c.k === 'livret' ? 'intérêts' : sign0(e.an.g) + ' sur 12 mois'}</small></td>` : td(e.rate, pct)}${tds(e.gy)}<td>${esc(c.dispo || 'tout de suite')}</td></tr>`; }).join('')}<tr class="tot"><td class="name">Total</td><td></td>${td(T.tot)}<td></td><td></td><td></td>${tds(T.gy)}<td></td></tr></tbody></table></div><p class="note">Le gain se mesure sur vos versements, frais compris. « Par an » tient compte de la date de chaque versement et s’affiche après un an. Livrets : intérêts des 12 derniers mois rapportés au solde moyen. Sans versement noté : évolution de la valeur sur 12 mois.</p></section>`;
 
   if (S.view === 'rendement') return band + perf + versements(p, Y, envs);
   if (S.view === 'titres') return band + `<div class="w duop pair">${comptes(p).map(e => lignes(p, d, T, e)).join('')}</div>`;
